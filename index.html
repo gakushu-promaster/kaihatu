@@ -12,34 +12,38 @@
 @media (prefers-color-scheme:dark){:root{--bg:#0d1511;--card:#15201a;--ink:#e8f0eb;--sub:#93a69b;--line:#26352c;--acc:#3fb07a;--acc-ink:#06130c;--warn:#e08a6c;--ok:#3fb07a;--bad:#ef6b5b}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
-body{min-height:100vh;padding:0 16px 48px}
-.wrap{max-width:760px;margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 10px}
-header h1{font-size:18px;margin:0;font-weight:800}
-.who{font-size:12px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}
+body{min-height:100vh}
 button{font:inherit;cursor:pointer}
 .btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;background:var(--acc);color:var(--acc-ink)}
 .btn.sub{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.bad{background:transparent;color:var(--bad);border:1px solid var(--bad)}
 .btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
-.btn:disabled{opacity:.5;cursor:default}
+.btn:disabled{opacity:.45;cursor:default}
+.center{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:16px}
+.shell{display:flex;min-height:100vh}
+nav#nav{width:200px;flex:none;border-right:1px solid var(--line);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto}
+nav#nav h1{font-size:16px;margin:0 6px 12px}
+nav .grp{font-size:11px;color:var(--sub);font-weight:800;margin:14px 8px 4px}
+nav button.nb{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;color:var(--ink);font-weight:700;font-size:14px}
+nav button.nb.on{background:var(--acc);color:var(--acc-ink)}
+.me{font-size:11px;color:var(--sub);margin:16px 8px 6px;word-break:break-all}
+main{flex:1;min-width:0;padding:16px 16px 60px;max-width:820px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
-.center{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
-.tabs{display:flex;gap:6px;margin-top:6px;border-bottom:1px solid var(--line)}
-.tab{background:none;border:0;padding:10px 14px;font-weight:700;color:var(--sub);border-bottom:3px solid transparent;margin-bottom:-1px}
-.tab.on{color:var(--ink);border-bottom-color:var(--acc)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+h2{font-size:16px;margin:0 0 4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
 .row .main{min-width:0}
 .row .t{font-weight:800;font-size:15px}
 .row .s{font-size:12px;color:var(--sub);margin-top:2px;word-break:break-all}
-.acts{display:flex;gap:6px;flex:none}
+.acts{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
 .badge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:6px;border:1px solid var(--line);color:var(--sub)}
-.badge.pending{color:var(--warn);border-color:var(--warn)}
-.badge.approved{color:var(--ok);border-color:var(--ok)}
-.badge.rejected{color:var(--bad);border-color:var(--bad)}
-input[type=text],input[type=search],textarea{width:100%;font:inherit;font-size:14px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-textarea{min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;resize:vertical}
+.badge.pending,.badge.warn{color:var(--warn);border-color:var(--warn)}
+.badge.approved,.badge.ok{color:var(--ok);border-color:var(--ok)}
+.badge.rejected,.badge.bad{color:var(--bad);border-color:var(--bad)}
+input[type=text],input[type=search],input[type=date],input[type=datetime-local],input[type=number],select,textarea{width:100%;font:inherit;font-size:14px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+textarea.code{min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.5}
+label.f{display:block;font-size:12px;font-weight:800;color:var(--sub);margin:10px 0 4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
 .chip.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
@@ -47,61 +51,33 @@ textarea{min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font
 .msg{font-size:13px;font-weight:700;margin-top:8px;min-height:18px}
 .msg.ok{color:var(--ok)}.msg.err{color:var(--bad)}
 .hide{display:none!important}
-h2{font-size:15px;margin:0 0 4px}
+.flex{display:flex;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;margin:3px 4px 3px 0}
+.chk input{width:auto}
+.kv{font-size:12px;line-height:1.55;word-break:break-all}.kv b{color:var(--sub)}
+@media (max-width:760px){
+ .shell{display:block}
+ nav#nav{width:auto;height:auto;position:sticky;top:0;z-index:5;background:var(--bg);border-right:0;border-bottom:1px solid var(--line);padding:8px 8px 6px;display:flex;gap:4px;overflow-x:auto;white-space:nowrap}
+ nav#nav h1,nav .grp,.me{display:none}
+ nav button.nb{display:inline-block;width:auto;flex:none;padding:8px 12px}
+ main{padding:12px 14px 60px}
+ .grid2{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div id="v-boot" class="center"><p class="note">読み込んでいます…</p></div>
-
-  <div id="v-login" class="center hide">
-    <h1 style="margin:0;font-size:20px">管理</h1>
-    <p class="note">管理者の Google アカウントでログインしてください。</p>
-    <button id="login" class="btn">Google でログイン</button>
-    <p id="login-msg" class="msg err"></p>
-  </div>
-
-  <div id="v-app" class="hide">
-    <header>
-      <h1>管理</h1>
-      <div style="display:flex;align-items:center;gap:10px"><span id="who" class="who"></span><button id="logout" class="btn sub sm">ログアウト</button></div>
-    </header>
-    <div class="tabs">
-      <button class="tab on" data-t="req">申請</button>
-      <button class="tab" data-t="mem">メンバー</button>
-      <button class="tab" data-t="dat">データ</button>
-    </div>
-
-    <section id="t-req">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center"><h2>学籍番号の申請</h2><button id="req-reload" class="btn sub sm">更新</button></div>
-        <div id="req-list"><p class="note">読み込んでいます…</p></div>
-        <p id="req-msg" class="msg"></p>
-      </div>
-    </section>
-
-    <section id="t-mem" class="hide">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>メンバー</h2><button id="mem-reload" class="btn sub sm">更新</button></div>
-        <input id="mem-q" type="search" placeholder="学籍番号・ニックネームで絞り込み" style="margin:8px 0">
-        <div id="mem-list"><p class="note">読み込んでいます…</p></div>
-      </div>
-    </section>
-
-    <section id="t-dat" class="hide">
-      <div class="card">
-        <h2>データの入力</h2>
-        <p class="note">会員サイトの設定データ（JSON）を読み込んで、直接書き換えます。形式をまちがえると、画面が崩れることがあります。保存の前に、JSON として正しいか確認します。</p>
-        <div id="dat-chips" class="chips"></div>
-        <div style="display:flex;gap:8px"><input id="dat-id" type="text" placeholder="項目名（英数字・- _）" autocomplete="off"><button id="dat-load" class="btn sub">読み込む</button></div>
-        <textarea id="dat-json" spellcheck="false" placeholder="ここにJSONが出ます" style="margin-top:10px"></textarea>
-        <div style="display:flex;gap:8px;margin-top:10px"><button id="dat-save" class="btn">保存する</button><button id="dat-format" class="btn sub">整える</button></div>
-        <p id="dat-msg" class="msg"></p>
-      </div>
-    </section>
-  </div>
+<div id="v-boot" class="center"><p class="note">読み込んでいます…</p></div>
+<div id="v-login" class="center hide">
+  <h1 style="margin:0;font-size:20px">管理</h1>
+  <p class="note">管理者の Google アカウントでログインしてください。</p>
+  <button id="login" class="btn">Google でログイン</button>
+  <p id="login-msg" class="msg err"></p>
 </div>
-
+<div id="v-app" class="shell hide">
+  <nav id="nav"><h1>管理</h1><div id="navlist" style="display:contents"></div><div class="me"><span id="who"></span><br><button id="logout" class="btn sub sm" style="margin-top:8px">ログアウト</button></div></nav>
+  <main id="main"></main>
+</div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
@@ -119,7 +95,6 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const $ = id => document.getElementById(id);
 const show = id => { for (const v of ['v-boot', 'v-login', 'v-app']) $(v).classList.toggle('hide', v !== id); };
-
 async function api(path, opt = {}) {
   const u = auth.currentUser; if (!u) throw new Error('login');
   const tk = await u.getIdToken();
@@ -129,8 +104,16 @@ async function api(path, opt = {}) {
   return j;
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const say = (el, t, ok) => { el.textContent = t || ''; el.className = 'msg ' + (t ? (ok ? 'ok' : 'err') : ''); };
-const fmt = iso => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); };
+const say = (el, t, ok) => { if (!el) return; el.textContent = t || ''; el.className = 'msg ' + (t ? (ok ? 'ok' : 'err') : ''); };
+const fmt = v => { if (!v) return ''; const d = new Date(v); return isNaN(d) ? '' : d.toLocaleString('ja-JP', { year: '2-digit', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); };
+const main = () => $('main');
+const q = (sel, root) => (root || main()).querySelector(sel);
+
+/* ---- 保存データの読み書き ---- */
+async function kvGet(col, id, def) { const r = await api('/site/' + col + '/' + id); if (!r.exists) return def; try { return JSON.parse(r.json); } catch (e) { return def; } }
+async function kvPut(col, id, v) { await api('/site/' + col + '/' + id, { method: 'PUT', body: { json: JSON.stringify(v) } }); }
+const pcGet = async () => { const o = await kvGet('publicConfig', 'main', {}); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; };
+async function pcSet(k, v) { const o = await pcGet(); o[k] = v; await kvPut('publicConfig', 'main', o); }
 
 /* ---- ログイン ---- */
 $('login').onclick = async () => {
@@ -145,100 +128,281 @@ $('login').onclick = async () => {
 };
 $('logout').onclick = async () => { try { await signOut(auth); } catch (e) {} };
 try { await getRedirectResult(auth); } catch (e) {}
-
 onAuthStateChanged(auth, async u => {
   if (!u) { show('v-login'); return; }
   show('v-boot');
-  try {
-    const me = await api('/me');
-    $('who').textContent = me.email || '';
-    show('v-app');
-    loadReq();
-  } catch (e) {
-    await signOut(auth).catch(() => {});
-    show('v-login');
-    say($('login-msg'), e && e.status === 403 ? 'このアカウントでは入れません。' : '確認できませんでした。しばらくしてから、もう一度お試しください。');
-  }
+  try { const me = await api('/me'); $('who').textContent = me.email || ''; buildNav(); show('v-app'); openTab(localStorage.getItem('tab') || 'req'); }
+  catch (e) { await signOut(auth).catch(() => {}); show('v-login'); say($('login-msg'), e && e.status === 403 ? 'このアカウントでは入れません。' : '確認できませんでした。しばらくしてから、もう一度お試しください。'); }
 });
 
-/* ---- タブ ---- */
-document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
-  for (const t of ['req', 'mem', 'dat']) $('t-' + t).classList.toggle('hide', t !== b.dataset.t);
-  if (b.dataset.t === 'mem' && !memLoaded) loadMem();
-});
+/* ---- 画面の骨組み ---- */
+const TABS = [
+  { id: 'req', g: '受付', l: '申請', f: tReq }, { id: 'mem', g: '受付', l: 'メンバー', f: tMem }, { id: 'usr', g: '受付', l: 'ユーザー', f: tUsr },
+  { id: 'cls', g: '内容', l: 'クラス', f: tCls }, { id: 'sch', g: '内容', l: '予定', f: tSch }, { id: 'sea', g: '内容', l: '期間限定', f: tSea },
+  { id: 'sec', g: '内容', l: 'セクション', f: tSec }, { id: 'ann', g: '内容', l: 'お知らせ', f: tAnn }, { id: 'trm', g: '内容', l: '利用規約', f: tTrm },
+  { id: 'mod', g: '内容', l: 'モード', f: tMod }, { id: 'voc', g: '内容', l: '単語帳', f: tVoc }, { id: 'lnk', g: '内容', l: 'よく使うサイト', f: tLnk },
+  { id: 'dat', g: '内容', l: 'データ', f: tDat }, { id: 'use', g: '状況', l: '利用状況', f: tUse }, { id: 'fbk', g: '状況', l: '意見・アンケート', f: tFbk }
+];
+function buildNav() {
+  let h = '', last = '';
+  TABS.forEach(t => { if (t.g !== last) { h += `<div class="grp">${t.g}</div>`; last = t.g; } h += `<button class="nb" data-t="${t.id}">${t.l}</button>`; });
+  $('navlist').innerHTML = h;
+  $('navlist').onclick = e => { const b = e.target.closest('button[data-t]'); if (b) openTab(b.dataset.t); };
+}
+let curTab = '';
+async function openTab(id) {
+  const t = TABS.find(x => x.id === id) || TABS[0]; curTab = t.id; try { localStorage.setItem('tab', t.id); } catch (e) {}
+  document.querySelectorAll('#navlist .nb').forEach(b => b.classList.toggle('on', b.dataset.t === t.id));
+  main().innerHTML = `<div class="card"><h2>${esc(t.l)}</h2><p class="note">読み込んでいます…</p></div>`;
+  try { await t.f(); } catch (e) { if (curTab === t.id) main().innerHTML = `<div class="card"><h2>${esc(t.l)}</h2><p class="msg err">読み込めませんでした。</p></div>`; }
+}
+const card = (title, inner, extra = '') => `<div class="card"><div class="flex" style="justify-content:space-between"><h2>${title}</h2>${extra}</div>${inner}</div>`;
+const msgEl = () => q('.msg');
 
 /* ---- 申請 ---- */
-async function loadReq() {
-  const box = $('req-list'); box.innerHTML = '<p class="note">読み込んでいます…</p>'; say($('req-msg'), '');
-  try {
-    const { items } = await api('/site/requests');
-    if (!items.length) { box.innerHTML = '<p class="note">申請はありません。</p>'; return; }
-    const order = { pending: 0, rejected: 1, approved: 2 };
-    items.sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3));
-    box.innerHTML = items.map(x => `<div class="row" data-uid="${esc(x.uid)}" data-no="${esc(x.no)}">
-      <div class="main"><div class="t">${esc(x.no)}　${esc(x.nickname || '（名前なし）')}<span class="badge ${esc(x.status)}">${x.status === 'pending' ? '申請中' : x.status === 'approved' ? '承認済み' : '断った'}</span></div><div class="s">${esc(fmt(x.at))}　${esc(x.uid)}</div></div>
-      <div class="acts">${x.status === 'pending' ? '<button class="btn sm" data-a="ok">認める</button><button class="btn bad sm" data-a="ng">断る</button>' : '<button class="btn sub sm" data-a="del">記録を消す</button>'}</div></div>`).join('');
-  } catch (e) { box.innerHTML = ''; say($('req-msg'), '読み込めませんでした。'); }
+async function tReq() {
+  const { items } = await api('/site/requests');
+  const order = { pending: 0, rejected: 1, approved: 2 }; items.sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3));
+  main().innerHTML = card('学籍番号の申請', (items.length ? items.map(x => `<div class="row" data-uid="${esc(x.uid)}" data-no="${esc(x.no)}"><div class="main"><div class="t">${esc(x.no)}　${esc(x.nickname || '（名前なし）')}<span class="badge ${esc(x.status)}">${x.status === 'pending' ? '申請中' : x.status === 'approved' ? '承認済み' : '断った'}</span></div><div class="s">${esc(fmt(x.at))}　${esc(x.uid)}</div></div><div class="acts">${x.status === 'pending' ? '<button class="btn sm" data-a="ok">認める</button><button class="btn bad sm" data-a="ng">断る</button>' : '<button class="btn sub sm" data-a="del">記録を消す</button>'}</div></div>`).join('') : '<p class="note">申請はありません。</p>') + '<p class="msg"></p>', '<button class="btn sub sm" id="re">更新</button>');
+  $('main').querySelector('#re').onclick = tReq;
+  main().onclick = async ev => {
+    const b = ev.target.closest('button[data-a]'); if (!b || curTab !== 'req') return;
+    const row = b.closest('.row'), uid = row.dataset.uid, no = row.dataset.no, a = b.dataset.a;
+    if (a === 'ng' && !confirm('この申請を断りますか？')) return; if (a === 'del' && !confirm('この申請の記録を消しますか？')) return;
+    b.disabled = true;
+    try { if (a === 'ok') await api('/site/approve', { method: 'POST', body: { uid, no } }); else if (a === 'ng') await api('/site/reject', { method: 'POST', body: { uid } }); else await api('/site/delete-request', { method: 'POST', body: { uid } }); await tReq(); say(msgEl(), a === 'ok' ? '認めました。' : a === 'ng' ? '断りました。' : '消しました。', true); }
+    catch (e) { b.disabled = false; say(msgEl(), e.code === 'dup' ? 'この学籍番号は、すでに別の人が使っています。' : '処理できませんでした。'); }
+  };
 }
-$('req-reload').onclick = loadReq;
-$('req-list').onclick = async ev => {
-  const b = ev.target.closest('button[data-a]'); if (!b) return;
-  const row = b.closest('.row'), uid = row.dataset.uid, no = row.dataset.no, a = b.dataset.a;
-  if (a === 'ng' && !confirm('この申請を断りますか？')) return;
-  if (a === 'del' && !confirm('この申請の記録を消しますか？')) return;
-  b.disabled = true; say($('req-msg'), '');
-  try {
-    if (a === 'ok') await api('/site/approve', { method: 'POST', body: { uid, no } });
-    else if (a === 'ng') await api('/site/reject', { method: 'POST', body: { uid } });
-    else await api('/site/delete-request', { method: 'POST', body: { uid } });
-    memLoaded = false; await loadReq(); say($('req-msg'), a === 'ok' ? '認めました。' : a === 'ng' ? '断りました。' : '消しました。', true);
-  } catch (e) { b.disabled = false; say($('req-msg'), e.code === 'dup' ? 'この学籍番号は、すでに別の人が使っています。' : '処理できませんでした。'); }
-};
 
 /* ---- メンバー ---- */
-let memLoaded = false, memItems = [];
-async function loadMem() {
-  const box = $('mem-list'); box.innerHTML = '<p class="note">読み込んでいます…</p>';
-  try { memItems = (await api('/site/members')).items; memLoaded = true; renderMem(); }
-  catch (e) { box.innerHTML = '<p class="note">読み込めませんでした。</p>'; }
+async function tMem() {
+  const { items } = await api('/site/members');
+  main().innerHTML = card('メンバー', '<input id="mq" type="search" placeholder="学籍番号・ニックネームで絞り込み" style="margin:8px 0"><div id="ml"></div>', '<button class="btn sub sm" id="re">更新</button>');
+  const draw = () => { const k = q('#mq').value.trim().toLowerCase(); const rows = items.filter(x => !k || x.no.includes(k) || (x.nickname || '').toLowerCase().includes(k)); q('#ml').innerHTML = rows.length ? `<p class="note">${rows.length}人</p>` + rows.map(x => `<div class="row"><div class="main"><div class="t">${esc(x.no || '----')}　${esc(x.nickname || '（名前なし）')}</div><div class="s">${esc(fmt(x.approvedAt))}　${esc(x.uid)}</div></div></div>`).join('') : '<p class="note">該当する人がいません。</p>'; };
+  q('#mq').oninput = draw; q('#re').onclick = tMem; draw();
 }
-function renderMem() {
-  const q = $('mem-q').value.trim().toLowerCase();
-  const rows = memItems.filter(x => !q || x.no.includes(q) || (x.nickname || '').toLowerCase().includes(q));
-  $('mem-list').innerHTML = rows.length ? `<p class="note">${rows.length}人</p>` + rows.map(x => `<div class="row"><div class="main"><div class="t">${esc(x.no || '----')}　${esc(x.nickname || '（名前なし）')}</div><div class="s">${esc(fmt(x.approvedAt))}　${esc(x.uid)}</div></div></div>`).join('') : '<p class="note">該当する人がいません。</p>';
-}
-$('mem-reload').onclick = loadMem;
-$('mem-q').oninput = renderMem;
 
-/* ---- データ ---- */
-const IDS = ['emblem', 'building', 'links', 'classes', 'globalSchedules', 'seasonal', 'migration'];
-$('dat-chips').innerHTML = IDS.map(i => `<button class="chip" data-id="${i}">${i}</button>`).join('');
-$('dat-chips').onclick = ev => { const b = ev.target.closest('.chip'); if (!b) return; $('dat-id').value = b.dataset.id; loadDat(); };
-function curId() { const v = $('dat-id').value.trim(); return /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : ''; }
-async function loadDat() {
-  const id = curId(); if (!id) { say($('dat-msg'), '項目名は、英数字と - _ で入力してください。'); return; }
-  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.id === id));
-  say($('dat-msg'), '読み込んでいます…', true);
-  try {
-    const r = await api('/site/protected/' + encodeURIComponent(id));
-    if (!r.exists) { $('dat-json').value = ''; say($('dat-msg'), 'まだ入っていません。新しく書いて保存できます。', true); return; }
-    let t = r.json; try { if (t.length < 20000) t = JSON.stringify(JSON.parse(t), null, 2); } catch (e) {}
-    $('dat-json').value = t; say($('dat-msg'), '読み込みました。', true);
-  } catch (e) { say($('dat-msg'), '読み込めませんでした。'); }
+/* ---- ユーザー ---- */
+async function tUsr() {
+  const { items } = await api('/site/users');
+  main().innerHTML = card('ユーザー（' + items.length + '人）', '<input id="uq" type="search" placeholder="メール・名前・学籍番号・UIDで絞り込み" style="margin:8px 0"><div class="chips"><button class="chip on" data-f="">すべて</button><button class="chip" data-f="member">メンバー</button><button class="chip" data-f="nonmember">メンバー以外</button><button class="chip" data-f="official">開発者</button></div><div id="ul"></div><p class="msg"></p>', '<button class="btn sub sm" id="re">更新</button>');
+  let flt = '';
+  const draw = () => {
+    const k = q('#uq').value.trim().toLowerCase();
+    const rows = items.filter(x => (!k || [x.email, x.name, x.no, x.uid].some(v => String(v || '').toLowerCase().includes(k))) && (!flt || (flt === 'member' && x.member) || (flt === 'nonmember' && !x.member && !x.official) || (flt === 'official' && x.official)));
+    q('#ul').innerHTML = rows.length ? rows.slice(0, 300).map(x => `<div class="row" data-uid="${esc(x.uid)}"><div class="main"><div class="t">${esc(x.name || x.email || '（名前なし）')}${x.no ? '　' + esc(x.no) : ''}${x.member ? '<span class="badge ok">メンバー</span>' : ''}${x.official ? '<span class="badge warn">開発者</span>' : ''}</div><div class="s">${esc(x.email)}　登録 ${esc(fmt(x.created))}　最終 ${esc(fmt(x.last))}<br>${esc(x.uid)}</div></div><div class="acts"><button class="btn sub sm" data-a="off" data-on="${x.official ? 0 : 1}">${x.official ? '開発者を外す' : '開発者にする'}</button>${x.official ? '' : '<button class="btn bad sm" data-a="del">削除</button>'}</div></div>`).join('') + (rows.length > 300 ? '<p class="note">先頭の300人だけ表示しています。絞り込んでください。</p>' : '') : '<p class="note">該当する人がいません。</p>';
+  };
+  q('#uq').oninput = draw; q('#re').onclick = tUsr;
+  main().onclick = async ev => {
+    const c = ev.target.closest('.chip[data-f]'); if (c && curTab === 'usr') { flt = c.dataset.f; document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c)); draw(); return; }
+    const b = ev.target.closest('button[data-a]'); if (!b || curTab !== 'usr') return;
+    const uid = b.closest('.row').dataset.uid, u = items.find(x => x.uid === uid);
+    try {
+      if (b.dataset.a === 'off') { const on = b.dataset.on === '1'; if (!confirm(on ? 'このアカウントを開発者にします。よろしいですか？' : '開発者を外します。よろしいですか？')) return; await api('/site/official', { method: 'POST', body: { uid, on } }); u.official = on; draw(); say(msgEl(), on ? '開発者にしました。' : '開発者を外しました。', true); }
+      else if (b.dataset.a === 'del') { if (!confirm('このアカウントと、その記録を、すべて消します。元に戻せません。よろしいですか？')) return; b.disabled = true; await api('/site/delete-user', { method: 'POST', body: { uid } }); items.splice(items.indexOf(u), 1); draw(); say(msgEl(), '削除しました。', true); }
+    } catch (e) { say(msgEl(), e.code === 'official' ? '開発者のアカウントは、削除できません。' : '処理できませんでした。'); }
+  };
+  draw();
 }
-$('dat-load').onclick = loadDat;
-$('dat-format').onclick = () => { try { $('dat-json').value = JSON.stringify(JSON.parse($('dat-json').value), null, 2); say($('dat-msg'), '整えました。', true); } catch (e) { say($('dat-msg'), 'JSON として正しくありません。'); } };
-$('dat-save').onclick = async () => {
-  const id = curId(); if (!id) { say($('dat-msg'), '項目名を入力してください。'); return; }
-  let txt = $('dat-json').value.trim();
-  try { txt = JSON.stringify(JSON.parse(txt)); } catch (e) { say($('dat-msg'), 'JSON として正しくありません。保存していません。'); return; }
-  if (!confirm(id + ' を保存します。よろしいですか？')) return;
-  $('dat-save').disabled = true;
-  try { await api('/site/protected/' + encodeURIComponent(id), { method: 'PUT', body: { json: txt } }); say($('dat-msg'), '保存しました。', true); }
-  catch (e) { say($('dat-msg'), e.code === 'json' ? 'JSON として正しくありません。' : '保存できませんでした。'); }
-  $('dat-save').disabled = false;
-};
+
+/* ---- クラス ---- */
+async function tCls() {
+  let arr = await kvGet('protected', 'classes', []); if (!Array.isArray(arr)) arr = [];
+  const draw = () => { q('#cl').innerHTML = arr.length ? arr.map((c, i) => `<div class="row" data-i="${i}"><div class="main" style="flex:1"><label class="f" style="margin-top:0">クラス名</label><input type="text" data-k="name" value="${esc(c.name)}" maxlength="30"><label class="f">教科（カンマ区切り）</label><input type="text" data-k="subjects" value="${esc((c.subjects || []).join(','))}"></div><div class="acts"><button class="btn bad sm" data-a="del">削除</button></div></div>`).join('') : '<p class="note">クラスがまだありません。</p>'; };
+  main().innerHTML = card('クラス', '<div id="cl"></div><div class="flex" style="margin-top:12px"><button class="btn sub" id="add">＋ クラスを追加</button><button class="btn" id="save">保存する</button></div><p class="msg"></p>');
+  const sync = () => { document.querySelectorAll('#cl .row').forEach(r => { const i = +r.dataset.i; arr[i].name = r.querySelector('[data-k=name]').value.trim(); arr[i].subjects = r.querySelector('[data-k=subjects]').value.split(',').map(s => s.trim()).filter(Boolean); }); };
+  draw();
+  q('#add').onclick = () => { sync(); arr.push({ id: 'c' + Date.now(), name: '', subjects: [] }); draw(); };
+  q('#cl').onclick = e => { const b = e.target.closest('[data-a=del]'); if (!b) return; sync(); if (!confirm('このクラスを削除しますか？')) return; arr.splice(+b.closest('.row').dataset.i, 1); draw(); };
+  q('#save').onclick = async () => { sync(); if (arr.some(c => !c.name)) { say(msgEl(), 'クラス名が空のところがあります。'); return; } try { await kvPut('protected', 'classes', arr); say(msgEl(), '保存しました。', true); } catch (e) { say(msgEl(), '保存できませんでした。'); } };
+}
+
+/* ---- 予定 ---- */
+async function tSch() {
+  let arr = await kvGet('protected', 'globalSchedules', []); if (!Array.isArray(arr)) arr = [];
+  const classes = await kvGet('protected', 'classes', []);
+  let edit = null;
+  const typeName = t => t === 'submission' ? '提出物' : 'テスト';
+  const draw = () => {
+    const rows = arr.map((x, i) => ({ x, i })).sort((a, b) => String(b.x.date).localeCompare(String(a.x.date)));
+    q('#sl').innerHTML = rows.length ? rows.map(({ x, i }) => `<div class="row" data-i="${i}"><div class="main"><div class="t">${esc(x.title)}<span class="badge">${typeName(x.type)}</span></div><div class="s">${esc(x.date)}　${esc(x.subject || '')}　${esc((x.classIds || []).map(id => (classes.find(c => c.id === id) || {}).name || '').filter(Boolean).join('・') || '全クラス')}</div></div><div class="acts"><button class="btn sub sm" data-a="edit">編集</button><button class="btn bad sm" data-a="del">削除</button></div></div>`).join('') : '<p class="note">予定がありません。</p>';
+  };
+  const form = x => {
+    x = x || { type: 'test', title: '', subject: '', classIds: [], date: '', memo: '', notifyAt: '' };
+    const na = x.notifyAt ? new Date(x.notifyAt) : null; const nv = na && !isNaN(na) ? new Date(na.getTime() - na.getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+    q('#sf').innerHTML = `<div class="card" style="margin-top:12px"><h2>${edit == null ? '予定を追加' : '予定を編集'}</h2>
+      <label class="f">種類</label><select id="f-type"><option value="test" ${x.type !== 'submission' ? 'selected' : ''}>テスト</option><option value="submission" ${x.type === 'submission' ? 'selected' : ''}>提出物</option></select>
+      <label class="f">タイトル</label><input id="f-title" type="text" value="${esc(x.title)}" maxlength="60">
+      <div class="grid2"><div><label class="f">教科（任意）</label><input id="f-subject" type="text" value="${esc(x.subject || '')}" maxlength="20"></div><div><label class="f">日付</label><input id="f-date" type="date" value="${esc(x.date || '')}"></div></div>
+      <label class="f">対象クラス（選ばないと、全クラス）</label><div id="f-cls">${classes.map(c => `<label class="chk"><input type="checkbox" value="${esc(c.id)}" ${(x.classIds || []).includes(c.id) ? 'checked' : ''}>${esc(c.name)}</label>`).join('') || '<span class="note">クラスがまだありません</span>'}</div>
+      <label class="f">メモ（任意）</label><textarea id="f-memo">${esc(x.memo || '')}</textarea>
+      <label class="f">通知する日時（任意）</label><input id="f-notify" type="datetime-local" value="${nv}">
+      <div class="flex" style="margin-top:12px"><button class="btn" id="f-ok">この内容にする</button><button class="btn sub" id="f-cancel">やめる</button></div></div>`;
+    q('#f-cancel').onclick = () => { q('#sf').innerHTML = ''; edit = null; };
+    q('#f-ok').onclick = () => {
+      const e = { id: edit != null ? arr[edit].id : Date.now(), type: q('#f-type').value, title: q('#f-title').value.trim(), subject: q('#f-subject').value.trim() || null, classIds: [...document.querySelectorAll('#f-cls input:checked')].map(i => i.value), date: q('#f-date').value, memo: q('#f-memo').value.trim() || null, notifyAt: q('#f-notify').value ? new Date(q('#f-notify').value).toISOString() : null };
+      if (!e.title || !e.date) { say(msgEl(), 'タイトルと日付は必須です。'); return; }
+      if (edit != null) arr[edit] = e; else arr.push(e);
+      q('#sf').innerHTML = ''; edit = null; draw(); say(msgEl(), '一覧に反映しました。「保存する」を押すと、公開されます。', true);
+    };
+  };
+  main().innerHTML = card('学校の予定', '<div id="sl"></div><div class="flex" style="margin-top:12px"><button class="btn sub" id="add">＋ 予定を追加</button><button class="btn" id="save">保存する</button></div><p class="msg"></p><div id="sf"></div>');
+  draw();
+  q('#add').onclick = () => { edit = null; form(); };
+  q('#sl').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; const i = +b.closest('.row').dataset.i; if (b.dataset.a === 'edit') { edit = i; form(arr[i]); } else if (confirm('この予定を削除しますか？')) { arr.splice(i, 1); draw(); } };
+  q('#save').onclick = async () => { try { await kvPut('protected', 'globalSchedules', arr); say(msgEl(), '保存しました。', true); } catch (e) { say(msgEl(), '保存できませんでした。'); } };
+}
+
+/* ---- 期間限定 ---- */
+async function tSea() {
+  let o = await kvGet('protected', 'seasonal', {}); if (!o || typeof o !== 'object' || Array.isArray(o)) o = {};
+  const keys = ['exams', 'summerTasks'];
+  main().innerHTML = card('期間限定（試験範囲・長期休暇課題）', `<p class="note">試験範囲と、長期休暇課題の中身は、JSON で入れます。形が分からないときは、いったん「データ」の項目 seasonal を開いて、今の内容をお手本にしてください。</p>
+    <label class="f">長期休暇課題の名称（空欄なら、標準の名称）</label><input id="st" type="text" maxlength="30" value="${esc(o.summerTaskTitle || '')}">
+    <label class="f">試験範囲のタイトル</label><input id="et" type="text" maxlength="30" value="${esc(o.examRangeTitle || '')}">
+    <div style="margin-top:8px"><label class="chk"><input type="checkbox" id="ee" ${o.examRangeEnabled !== false ? 'checked' : ''}>試験範囲を表示する</label><label class="chk"><input type="checkbox" id="se" ${o.summerTaskEnabled !== false ? 'checked' : ''}>長期休暇課題を表示する</label></div>
+    <label class="f">試験範囲（exams、JSON の配列）</label><textarea id="ex" class="code" style="min-height:140px" spellcheck="false">${esc(JSON.stringify(o.exams || [], null, 2))}</textarea>
+    <label class="f">長期休暇課題（summerTasks、JSON の配列）</label><textarea id="su" class="code" style="min-height:140px" spellcheck="false">${esc(JSON.stringify(o.summerTasks || [], null, 2))}</textarea>
+    <div class="flex" style="margin-top:12px"><button class="btn" id="save">保存する</button></div><p class="msg"></p>`);
+  q('#save').onclick = async () => {
+    let ex, su; try { ex = JSON.parse(q('#ex').value || '[]'); su = JSON.parse(q('#su').value || '[]'); if (!Array.isArray(ex) || !Array.isArray(su)) throw 0; } catch (e) { say(msgEl(), 'JSON（配列）として正しくありません。保存していません。'); return; }
+    const n = Object.assign({}, o, { exams: ex, summerTasks: su, summerTaskTitle: q('#st').value.trim(), examRangeTitle: q('#et').value.trim(), examRangeEnabled: q('#ee').checked, summerTaskEnabled: q('#se').checked });
+    try { await kvPut('protected', 'seasonal', n); o = n; say(msgEl(), '保存しました。', true); } catch (e) { say(msgEl(), '保存できませんでした。'); }
+  };
+}
+
+/* ---- セクション（英語・論理表現） ---- */
+async function tSec() {
+  let { items } = await api('/site/sections');
+  main().innerHTML = card('セクション（英語・論理表現）', `<p class="note">1つのセクションは、JSON のデータです。「新しいセクション」で、枠を作り、JSON を貼って保存します。</p><div id="sl"></div><button class="btn sub" id="add" style="margin-top:10px">＋ 新しいセクション</button><div id="sf"></div><p class="msg"></p>`);
+  const draw = () => { q('#sl').innerHTML = items.length ? items.map(x => { let t = x.id; try { const d = JSON.parse(x.json); t = d.title || d.name || d.id || x.id; } catch (e) {} return `<div class="row" data-id="${esc(x.id)}"><div class="main"><div class="t">${esc(t)}<span class="badge">${x.kind === 'ronri' ? '論理表現' : '英語'}</span></div><div class="s">順番 ${x.order}　${esc(x.id)}</div></div><div class="acts"><button class="btn sub sm" data-a="edit">編集</button><button class="btn bad sm" data-a="del">削除</button></div></div>`; }).join('') : '<p class="note">まだありません。</p>'; };
+  const form = x => {
+    q('#sf').innerHTML = `<div class="card"><h2>${x ? 'セクションを編集' : '新しいセクション'}</h2><label class="f">ID（英数字と - _ 。あとから変えられません）</label><input id="f-id" type="text" value="${esc(x ? x.id : 's' + Date.now())}" ${x ? 'disabled' : ''}><div class="grid2"><div><label class="f">種類</label><select id="f-kind"><option value="extra" ${x && x.kind === 'extra' || !x ? 'selected' : ''}>英語</option><option value="ronri" ${x && x.kind === 'ronri' ? 'selected' : ''}>論理表現</option></select></div><div><label class="f">順番（小さいほど先）</label><input id="f-order" type="number" value="${x ? x.order : items.length + 1}"></div></div><label class="f">中身（JSON）</label><textarea id="f-json" class="code" spellcheck="false">${esc(x ? (() => { try { return JSON.stringify(JSON.parse(x.json), null, 2); } catch (e) { return x.json; } })() : '')}</textarea><div class="flex" style="margin-top:10px"><button class="btn" id="f-ok">保存する</button><button class="btn sub" id="f-cancel">やめる</button></div></div>`;
+    q('#f-cancel').onclick = () => { q('#sf').innerHTML = ''; };
+    q('#f-ok').onclick = async () => { const id = q('#f-id').value.trim(); let js; try { js = JSON.stringify(JSON.parse(q('#f-json').value)); } catch (e) { say(msgEl(), 'JSON として正しくありません。'); return; } if (!/^[A-Za-z0-9_-]{1,40}$/.test(id)) { say(msgEl(), 'IDは、英数字と - _ だけにしてください。'); return; } try { await api('/site/sections/' + encodeURIComponent(id), { method: 'PUT', body: { json: js, kind: q('#f-kind').value, order: +q('#f-order').value || 0 } }); items = (await api('/site/sections')).items; draw(); q('#sf').innerHTML = ''; say(msgEl(), '保存しました。', true); } catch (e) { say(msgEl(), '保存できませんでした。'); } };
+  };
+  draw();
+  q('#add').onclick = () => form(null);
+  q('#sl').onclick = async e => { const b = e.target.closest('[data-a]'); if (!b) return; const id = b.closest('.row').dataset.id, x = items.find(v => v.id === id); if (b.dataset.a === 'edit') form(x); else if (confirm('このセクションを削除しますか？')) { try { await api('/site/sections/' + encodeURIComponent(id), { method: 'DELETE' }); items = items.filter(v => v.id !== id); draw(); say(msgEl(), '削除しました。', true); } catch (er) { say(msgEl(), '削除できませんでした。'); } } };
+}
+
+/* ---- お知らせ ---- */
+async function tAnn() {
+  const pc = await pcGet(); let arr = Array.isArray(pc.announcements) ? pc.announcements : []; let edit = null;
+  main().innerHTML = card('お知らせ', '<div id="al"></div><button class="btn sub" id="add" style="margin-top:10px">＋ お知らせを追加</button><div id="af"></div><p class="msg"></p>');
+  const draw = () => { q('#al').innerHTML = arr.length ? arr.map((a, i) => `<div class="row" data-i="${i}"><div class="main"><div class="t">${esc(a.title)}${a.badge ? `<span class="badge" style="color:${esc(a.badgeColor || '')};border-color:${esc(a.badgeColor || '')}">${esc(a.badge)}</span>` : ''}</div><div class="s">${esc(fmt(a.updatedAt || a.createdAt))}　${esc((a.body || '').slice(0, 60))}</div></div><div class="acts"><button class="btn sub sm" data-a="edit">編集</button><button class="btn bad sm" data-a="del">削除</button></div></div>`).join('') : '<p class="note">お知らせはありません。</p>'; };
+  const persist = async () => { await pcSet('announcements', arr); };
+  const form = a => {
+    a = a || { badge: '', badgeColor: '#64748b', title: '', body: '', link: '' };
+    q('#af').innerHTML = `<div class="card"><h2>${edit == null ? 'お知らせを追加' : 'お知らせを編集'}</h2><div class="grid2"><div><label class="f">バッジ（例：重要、新機能）</label><input id="f-badge" type="text" maxlength="8" value="${esc(a.badge)}"></div><div><label class="f">バッジの色</label><input id="f-color" type="text" value="${esc(a.badgeColor || '#64748b')}" placeholder="#64748b"></div></div><label class="f">タイトル</label><input id="f-title" type="text" maxlength="60" value="${esc(a.title)}"><label class="f">本文</label><textarea id="f-body">${esc(a.body)}</textarea><label class="f">リンク（任意、https:// から）</label><input id="f-link" type="text" value="${esc(a.link || '')}"><div class="flex" style="margin-top:10px"><button class="btn" id="f-ok">公開する</button><button class="btn sub" id="f-cancel">やめる</button></div></div>`;
+    q('#f-cancel').onclick = () => { q('#af').innerHTML = ''; edit = null; };
+    q('#f-ok').onclick = async () => {
+      const color = q('#f-color').value.trim(), link = q('#f-link').value.trim(), now = new Date().toISOString();
+      if (!q('#f-title').value.trim()) { say(msgEl(), 'タイトルを入力してください。'); return; }
+      if (color && !/^#[0-9a-fA-F]{3,8}$/.test(color)) { say(msgEl(), '色は、#1f7a4d のような形で入力してください。'); return; }
+      if (link && !/^https:\/\//.test(link)) { say(msgEl(), 'リンクは、https:// から始めてください。'); return; }
+      const ex = edit != null ? arr[edit] : null;
+      const e = { badge: q('#f-badge').value.trim(), badgeColor: color || '#64748b', version: (ex && ex.version) || 'dev-' + Date.now(), title: q('#f-title').value.trim(), body: q('#f-body').value.trim(), link, createdAt: (ex && ex.createdAt) || now, updatedAt: now };
+      const prev = arr.slice(); if (edit != null) arr[edit] = e; else arr.unshift(e);
+      try { await persist(); q('#af').innerHTML = ''; edit = null; draw(); say(msgEl(), '公開しました。', true); } catch (er) { arr = prev; say(msgEl(), '保存できませんでした。'); }
+    };
+  };
+  draw();
+  q('#add').onclick = () => { edit = null; form(); };
+  q('#al').onclick = async e => { const b = e.target.closest('[data-a]'); if (!b) return; const i = +b.closest('.row').dataset.i; if (b.dataset.a === 'edit') { edit = i; form(arr[i]); } else if (confirm('このお知らせを削除しますか？')) { const prev = arr.slice(); arr.splice(i, 1); try { await persist(); draw(); say(msgEl(), '削除しました。', true); } catch (er) { arr = prev; say(msgEl(), '削除できませんでした。'); } } };
+}
+
+/* ---- 利用規約 ---- */
+async function tTrm() {
+  const pc = await pcGet(); const t = pc.termsConfig && typeof pc.termsConfig === 'object' ? pc.termsConfig : null;
+  const d = new Date(); const today = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  let st = { title: (t && t.title) || '利用規約', date: (t && t.date) || today, intro: (t && t.intro) || '', contactUrl: (t && t.contactUrl) || '', articles: (t && Array.isArray(t.articles) ? t.articles : [{ t: '', p: [] }]).map(a => ({ t: a.t || '', p: (a.p || []).join('\n') })) };
+  main().innerHTML = card('利用規約', `<p class="note">${t ? '独自の規約が公開されています（版：' + esc(t.version) + '）。' : 'いまは、標準の規約が使われています。ここで保存すると、独自の規約に切り替わります。'}</p>
+    <label class="f">タイトル</label><input id="tt" type="text" value="${esc(st.title)}"><div class="grid2"><div><label class="f">制定日</label><input id="td" type="text" value="${esc(st.date)}"></div><div><label class="f">お問い合わせ先（https:// から、任意）</label><input id="tc" type="text" value="${esc(st.contactUrl)}"></div></div>
+    <label class="f">前文（任意）</label><textarea id="ti">${esc(st.intro)}</textarea><div id="ta"></div><button class="btn sub" id="add" style="margin-top:10px">＋ 条を追加</button>
+    <div style="margin-top:12px"><label class="chk"><input type="checkbox" id="rc" checked>全員にもう一度、同意を求める</label></div>
+    <div class="flex" style="margin-top:8px"><button class="btn" id="save">公開する</button></div><p class="msg"></p>`);
+  const draw = () => { q('#ta').innerHTML = st.articles.map((a, i) => `<div class="card" data-i="${i}" style="margin-top:8px"><div class="flex" style="justify-content:space-between"><b style="font-size:13px">第${i + 1}条</b><button class="btn bad sm" data-a="del">削除</button></div><label class="f">見出し</label><input type="text" data-k="t" value="${esc(a.t)}"><label class="f">本文（1行が1段落）</label><textarea data-k="p">${esc(a.p)}</textarea></div>`).join(''); };
+  const sync = () => document.querySelectorAll('#ta [data-i]').forEach(c => { const i = +c.dataset.i; st.articles[i].t = c.querySelector('[data-k=t]').value; st.articles[i].p = c.querySelector('[data-k=p]').value; });
+  draw();
+  q('#add').onclick = () => { sync(); st.articles.push({ t: '', p: '' }); draw(); };
+  q('#ta').onclick = e => { const b = e.target.closest('[data-a=del]'); if (!b) return; sync(); st.articles.splice(+b.closest('[data-i]').dataset.i, 1); draw(); };
+  q('#save').onclick = async () => {
+    sync(); const arts = st.articles.map(a => ({ t: a.t.trim(), p: a.p.split('\n').map(x => x.trim()).filter(Boolean) })).filter(a => a.t || a.p.length);
+    if (!arts.length) { say(msgEl(), '条文を1つ以上入力してください。'); return; } if (arts.some(a => !a.t || !a.p.length)) { say(msgEl(), '見出しと本文が、どちらも入っていない条があります。'); return; }
+    const cu = q('#tc').value.trim(); if (cu && !/^https?:\/\//i.test(cu)) { say(msgEl(), 'お問い合わせ先は、https:// から始めてください。'); return; }
+    const p2 = n => String(n).padStart(2, '0'), n = new Date();
+    const ver = q('#rc').checked || !t ? `${n.getFullYear()}-${p2(n.getMonth() + 1)}-${p2(n.getDate())}-${p2(n.getHours())}${p2(n.getMinutes())}${p2(n.getSeconds())}` : t.version;
+    if (!confirm(q('#rc').checked ? '利用規約を公開して、全員にもう一度、同意を求めます。よろしいですか？' : '利用規約を公開します（再同意は求めません）。よろしいですか？')) return;
+    try { await pcSet('termsConfig', { version: ver, date: q('#td').value.trim() || today, title: q('#tt').value.trim() || '利用規約', intro: q('#ti').value.trim(), contactUrl: cu, articles: arts }); say(msgEl(), '公開しました。', true); } catch (e) { say(msgEl(), '保存できませんでした。'); }
+  };
+}
+
+/* ---- モード（機能のオン・オフ） ---- */
+const MODES = [['english', '英語'], ['japanese', '国語'], ['math', '数学'], ['science', '理科'], ['social', '社会'], ['target', 'ターゲットモード（単語帳）'], ['scan', '英語コミュニケーション（スキャン学習）'], ['ronri-hyogen', '論理・表現'], ['grades', '成績管理'], ['calendar', 'カレンダー'], ['timer', 'タイマー'], ['aiChat', 'AIチャット']];
+async function tMod() {
+  const pc = await pcGet(); const fl = pc.featureFlags && typeof pc.featureFlags === 'object' ? pc.featureFlags : {};
+  main().innerHTML = card('モード（機能のオン・オフ）', `<p class="note">オフにした機能は、利用者の画面で「点検のため一時的に停止中」になります。</p>${MODES.map(([k, l]) => `<div class="row"><div class="t" style="font-size:14px">${esc(l)}</div><label class="chk" style="margin:0"><input type="checkbox" data-k="${k}" ${fl[k] !== false ? 'checked' : ''}>オン</label></div>`).join('')}<div class="flex" style="margin-top:12px"><button class="btn" id="save">保存する</button></div><p class="msg"></p>`);
+  q('#save').onclick = async () => { const o = {}; document.querySelectorAll('input[data-k]').forEach(i => { o[i.dataset.k] = i.checked; }); try { await pcSet('featureFlags', o); say(msgEl(), '保存しました。', true); } catch (e) { say(msgEl(), '保存できませんでした。'); } };
+}
+
+/* ---- 単語帳 ---- */
+async function tVoc() {
+  const { items } = await api('/site/vocab'); const cnt = id => (items.find(x => x.id === id) || {}).count;
+  main().innerHTML = card('単語帳', `<p class="note">いま入っている語数：ターゲット1900＝${cnt('T1900') ?? 0}語 / ターゲット1200＝${cnt('T1200') ?? 0}語 / 古文単語＝${cnt('KOBUN') ?? 0}語</p><p class="note">vocab-upload.json を選ぶと、取り込みます。このデータは著作物を含むため、GitHub には置かないでください。</p><input id="vf" type="file" accept="application/json,.json"><div class="flex" style="margin-top:12px"><button class="btn" id="go">取り込む</button></div><p class="msg"></p>`);
+  q('#go').onclick = async () => {
+    const f = q('#vf').files[0]; if (!f) { say(msgEl(), 'ファイルを選んでください。'); return; }
+    try {
+      const map = JSON.parse(await f.text()); const keys = ['T1900', 'T1200', 'KOBUN'];
+      if (!keys.every(k => Array.isArray(map[k]) && map[k].length && map[k].every(x => x && Number.isInteger(x.n) && typeof x.w === 'string' && typeof x.m === 'string'))) throw new Error('形式');
+      q('#go').disabled = true;
+      for (const k of keys) { say(msgEl(), k + ' を取り込み中…', true); await api('/site/vocab/' + k, { method: 'PUT', body: { json: JSON.stringify(map[k].map(x => ({ n: x.n, w: x.w, m: x.m }))) } }); }
+      say(msgEl(), '取り込みました。', true); setTimeout(tVoc, 800);
+    } catch (e) { q('#go').disabled = false; say(msgEl(), e.message === '形式' ? '形式が違います（T1900・T1200・KOBUN の配列が必要です）。' : '取り込めませんでした。'); }
+  };
+}
+
+/* ---- よく使うサイト ---- */
+async function tLnk() {
+  let arr = await kvGet('protected', 'links', []); if (!Array.isArray(arr)) arr = [];
+  const draw = () => { q('#ll').innerHTML = arr.length ? arr.map((x, i) => `<div class="row" data-i="${i}"><div class="main" style="flex:1"><input type="text" data-k="n" maxlength="12" value="${esc(x.n)}" placeholder="名前（12文字まで）"><input type="text" data-k="u" value="${esc(x.u)}" placeholder="https:// から始まるURL" style="margin-top:6px"></div><div class="acts"><button class="btn bad sm" data-a="del">削除</button></div></div>`).join('') : '<p class="note">まだありません。</p>'; };
+  main().innerHTML = card('全員共通の「よく使うサイト」（20個まで）', '<div id="ll"></div><div class="flex" style="margin-top:12px"><button class="btn sub" id="add">＋ 追加</button><button class="btn" id="save">保存する</button></div><p class="msg"></p>');
+  const sync = () => document.querySelectorAll('#ll .row').forEach(r => { const i = +r.dataset.i; arr[i] = { n: r.querySelector('[data-k=n]').value.trim(), u: r.querySelector('[data-k=u]').value.trim() }; });
+  draw();
+  q('#add').onclick = () => { sync(); if (arr.length >= 20) { say(msgEl(), '20個までです。'); return; } arr.push({ n: '', u: '' }); draw(); };
+  q('#ll').onclick = e => { const b = e.target.closest('[data-a=del]'); if (!b) return; sync(); arr.splice(+b.closest('.row').dataset.i, 1); draw(); };
+  q('#save').onclick = async () => { sync(); if (arr.some(x => !x.n || !/^https:\/\/[^\s"'<>]{3,300}$/.test(x.u))) { say(msgEl(), '名前と、https:// から始まるURLを、すべて入れてください。'); return; } try { await kvPut('protected', 'links', arr); say(msgEl(), '保存しました。', true); } catch (e) { say(msgEl(), '保存できませんでした。'); } };
+}
+
+/* ---- データ（直接編集） ---- */
+async function tDat() {
+  const ids = ['emblem', 'building', 'links', 'classes', 'globalSchedules', 'seasonal', 'migration'];
+  main().innerHTML = card('データの直接編集', `<p class="note">上級者向けです。形をまちがえると、画面が崩れることがあります。保存の前に、JSON として正しいか確認します。</p><div class="grid2"><div><label class="f">場所</label><select id="dc"><option value="protected">protected（限定データ）</option><option value="publicConfig">publicConfig（公開設定）</option></select></div><div><label class="f">項目名</label><input id="di" type="text" placeholder="英数字・- _" autocomplete="off"></div></div><div id="dch" class="chips">${ids.map(i => `<button class="chip" data-id="${i}">${i}</button>`).join('')}<button class="chip" data-id="main" data-c="publicConfig">main（公開設定）</button></div><div class="flex"><button class="btn sub" id="load">読み込む</button></div><textarea id="dj" class="code" spellcheck="false" style="margin-top:10px" placeholder="ここにJSONが出ます"></textarea><div class="flex" style="margin-top:10px"><button class="btn" id="save">保存する</button><button class="btn sub" id="fmtb">整える</button></div><p class="msg"></p>`);
+  const cur = () => { const v = q('#di').value.trim(); return /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : ''; };
+  const load = async () => { const id = cur(); if (!id) { say(msgEl(), '項目名は、英数字と - _ で入力してください。'); return; } say(msgEl(), '読み込んでいます…', true); try { const r = await api('/site/' + q('#dc').value + '/' + id); if (!r.exists) { q('#dj').value = ''; say(msgEl(), 'まだ入っていません。新しく書いて保存できます。', true); return; } let t = r.json; try { if (t.length < 20000) t = JSON.stringify(JSON.parse(t), null, 2); } catch (e) {} q('#dj').value = t; say(msgEl(), '読み込みました。', true); } catch (e) { say(msgEl(), '読み込めませんでした。'); } };
+  q('#dch').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; q('#di').value = b.dataset.id; q('#dc').value = b.dataset.c || 'protected'; load(); };
+  q('#load').onclick = load;
+  q('#fmtb').onclick = () => { try { q('#dj').value = JSON.stringify(JSON.parse(q('#dj').value), null, 2); say(msgEl(), '整えました。', true); } catch (e) { say(msgEl(), 'JSON として正しくありません。'); } };
+  q('#save').onclick = async () => { const id = cur(); if (!id) { say(msgEl(), '項目名を入力してください。'); return; } let txt; try { txt = JSON.stringify(JSON.parse(q('#dj').value.trim())); } catch (e) { say(msgEl(), 'JSON として正しくありません。保存していません。'); return; } if (!confirm(q('#dc').value + '/' + id + ' を保存します。よろしいですか？')) return; q('#save').disabled = true; try { await api('/site/' + q('#dc').value + '/' + id, { method: 'PUT', body: { json: txt } }); say(msgEl(), '保存しました。', true); } catch (e) { say(msgEl(), '保存できませんでした。'); } q('#save').disabled = false; };
+}
+
+/* ---- 利用状況 ---- */
+const jstToday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+async function tUse() {
+  const today = jstToday();
+  main().innerHTML = card('利用状況（1日ごと）', `<div class="flex"><input id="ud" type="date" value="${today}" max="${today}" style="max-width:180px"><button class="btn sub" id="ug">表示</button></div><div id="uo" style="margin-top:12px"></div>`);
+  const go = async () => { const day = q('#ud').value || today; q('#uo').innerHTML = '<p class="note">読み込んでいます…</p>'; try { const { items } = await api('/site/usage?day=' + day); const keys = {}; items.forEach(x => Object.keys(x).forEach(k => { if (k !== '__id' && k !== 'd') keys[k] = 1; })); q('#uo').innerHTML = `<p class="t" style="font-size:20px;font-weight:800">${items.length}件</p><p class="note">${esc(day)} の、利用の記録の数です。</p>` + items.slice(0, 100).map(x => `<div class="row"><div class="kv">${Object.entries(x).filter(([k]) => k !== 'd').map(([k, v]) => `<b>${esc(k)}</b> ${esc(typeof v === 'object' ? JSON.stringify(v) : v)}`).join('　')}</div></div>`).join('') + (items.length > 100 ? '<p class="note">先頭の100件だけ表示しています。</p>' : ''); } catch (e) { q('#uo').innerHTML = '<p class="msg err">読み込めませんでした。</p>'; } };
+  q('#ug').onclick = go; q('#ud').onchange = go; go();
+}
+
+/* ---- 意見・アンケート ---- */
+async function tFbk() {
+  const [fb, sv] = await Promise.all([api('/site/list/feedback'), api('/site/list/survey_responses')]);
+  const list = (col, items) => items.length ? items.sort((a, b) => String(b.createdAt || b.at || '').localeCompare(String(a.createdAt || a.at || ''))).map(x => `<div class="row" data-col="${col}" data-id="${esc(x.__id)}"><div class="kv" style="min-width:0">${Object.entries(x).filter(([k]) => k !== '__id').map(([k, v]) => `<b>${esc(k)}</b> ${esc(/At$|^at$/.test(k) && v ? fmt(v) : (typeof v === 'object' ? JSON.stringify(v) : v))}`).join('<br>')}</div><div class="acts"><button class="btn bad sm" data-a="del">削除</button></div></div>`).join('') : '<p class="note">ありません。</p>';
+  main().innerHTML = card('意見・要望（' + fb.items.length + '件）', list('feedback', fb.items)) + card('アンケート（' + sv.items.length + '件）', list('survey_responses', sv.items)) + '<p class="msg"></p>';
+  main().onclick = async e => { const b = e.target.closest('[data-a=del]'); if (!b || curTab !== 'fbk') return; const r = b.closest('.row'); if (!confirm('これを削除しますか？')) return; try { await api('/site/delete-doc', { method: 'POST', body: { col: r.dataset.col, id: r.dataset.id } }); r.remove(); say(msgEl(), '削除しました。', true); } catch (er) { say(msgEl(), '削除できませんでした。'); } };
+}
 </script>
 </body>
 </html>
