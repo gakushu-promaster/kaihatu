@@ -5,52 +5,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#17754e">
 <title>管理</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='64 52 384 408'%3E%3Cg stroke-linejoin='round' stroke-width='12'%3E%3Cpolygon fill='%2317754e' stroke='%2317754e' points='110,146 255,73 402,148 347,178 255,132 163,180'/%3E%3Cpolygon fill='%2317754e' stroke='%2317754e' points='86,170 157,204 157,302 86,338'/%3E%3Cpolygon fill='%2341ad77' stroke='%2341ad77' points='426,170 355,204 355,302 426,338'/%3E%3Cpolygon fill='%23fbc438' stroke='%23fbc438' points='112,356 163,330 256,370 349,330 400,356 256,440'/%3E%3Cpolygon fill='%2317754e' stroke='%2317754e' points='192,206 256,175 322,206 257,238'/%3E%3Cpolygon fill='%23fcc73f' stroke='%23fcc73f' points='186,222 248,254 248,330 186,298'/%3E%3Cpolygon fill='%2341ad77' stroke='%2341ad77' points='267,254 328,222 328,298 267,330'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-:root{--bg:#f3f2ee;--card:#fff;--ink:#1b1f2a;--sub:#667085;--line:#e4e2db;--acc:#2f3fbf;--acc-ink:#fff;--acc-soft:#e9ebff;--bar:#c3c9f5;--warn:#b45309;--warn-soft:#fff3e0;--ok:#18794e;--ok-soft:#e5f5ec;--bad:#c0362c;--shadow:0 1px 2px rgba(20,24,40,.05),0 4px 16px rgba(20,24,40,.04)}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#171a23;--ink:#e9ebf2;--sub:#9aa1b4;--line:#262b38;--acc:#8b97ff;--acc-ink:#0b0d18;--acc-soft:#222750;--bar:#363d78;--warn:#f0a35a;--warn-soft:#2e2315;--ok:#52c18a;--ok-soft:#14281e;--bad:#f07a6e;--shadow:none}}
+:root{--g1:#17754e;--g2:#41ad77;--y:#fcc73f;
+--bg:#f3f6f1;--card:#fff;--ink:#12231a;--sub:#5d6e64;--line:#dbe4de;
+--acc:#17754e;--acc-ink:#fff;--acc-soft:#e1f2e9;--bar:#bde2cd;--hi:#fcc73f;
+--m1:#17754e;--m2:#41ad77;
+--warn:#a8480a;--warn-soft:#fff0d9;--ok:#17754e;--ok-soft:#e1f2e9;--bad:#c0362c;
+--shadow:0 1px 2px rgba(10,40,25,.05),0 6px 20px rgba(10,40,25,.05);
+--hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 2l25 14.5v29L28 60 3 45.5v-29zM28 60v34M3 45.5L-22 60M53 45.5L78 60' fill='none' stroke='%2317754e' stroke-opacity='.08' stroke-width='1.4'/%3E%3C/svg%3E")}
+body[data-site=open]{--acc:#8f6300;--acc-ink:#fff;--acc-soft:#fff2c9;--bar:#f6e0a0;--hi:#17754e;--m1:#e0a400;--m2:#fcc73f}
+@media (prefers-color-scheme:dark){
+:root{--bg:#0b1511;--card:#13201a;--ink:#e8f1eb;--sub:#93a69b;--line:#23342a;--acc:#4fc58a;--acc-ink:#05140c;--acc-soft:#173326;--bar:#265a40;--warn:#f0a35a;--warn-soft:#2e2315;--ok:#4fc58a;--ok-soft:#173326;--bad:#f07a6e;--shadow:none}
+body[data-site=open]{--acc:#fcc73f;--acc-ink:#2b2000;--acc-soft:#3a3010;--bar:#6b5714;--hi:#4fc58a}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
-body{min-height:100vh}
+body{min-height:100vh;background-image:var(--hex);background-attachment:fixed}
 button{font:inherit;cursor:pointer;color:inherit}
 svg.ic{width:20px;height:20px;flex:none}
-.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;background:var(--acc);color:var(--acc-ink)}
+.lg{display:block}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:14px;background:var(--acc);color:var(--acc-ink)}
 .btn.sub{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.bad{background:transparent;color:var(--bad);border:1px solid var(--bad)}
-.btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:9px}
 .btn:disabled{opacity:.45;cursor:default}
-.center{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:16px}
-.center h1{margin:0;font-size:22px}
+.center{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:16px}
+.center h1{margin:0;font-size:22px;letter-spacing:.01em}
+.center .lg{width:96px;height:100px;filter:drop-shadow(0 8px 18px rgba(23,117,78,.25))}
+.center .btn{padding:12px 22px;font-size:15px}
 
 /* 画面の骨組み */
 .shell{display:flex;min-height:100vh}
-#side{width:236px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;padding:20px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:10px;margin:0 6px 18px}
-.brand i{width:30px;height:30px;border-radius:9px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px}
-.brand b{font-size:14px;line-height:1.25}
-.brand small{display:block;color:var(--sub);font-weight:600;font-size:11px}
-#side .grp{font-size:11px;color:var(--sub);font-weight:800;margin:16px 10px 5px;letter-spacing:.04em}
-#side button.nb{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:none;border:0;border-radius:9px;padding:9px 10px;font-weight:700;font-size:14px;color:var(--ink)}
-#side button.nb:hover{background:var(--acc-soft)}
-#side button.nb.on{background:var(--acc-soft);color:var(--acc)}
-.me{margin-top:auto;padding:14px 8px 0;font-size:11px;color:var(--sub);word-break:break-all}
-.bd{display:inline-block;min-width:18px;padding:1px 6px;border-radius:999px;background:var(--bad);color:#fff;font-size:11px;font-weight:800;text-align:center}
+#side{width:244px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;padding:22px 12px;display:flex;flex-direction:column;color:#fff;background:linear-gradient(172deg,#0b3a27 0%,#115c3c 55%,#17754e 100%)}
+#side::before{content:"";position:absolute;inset:0;background-image:var(--hex);filter:invert(1);opacity:.55;pointer-events:none}
+#side>*{position:relative}
+.brand{display:flex;align-items:center;gap:11px;margin:0 6px 20px}
+.brand .bmk{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);flex:none}
+.brand .bmk .lg{width:30px;height:32px}
+.brand b{font-size:15px;line-height:1.25;letter-spacing:.01em}
+.brand small{display:block;color:rgba(255,255,255,.7);font-weight:700;font-size:11px;letter-spacing:.06em}
+#side .grp{font-size:11px;color:rgba(255,255,255,.6);font-weight:800;margin:18px 10px 5px;letter-spacing:.08em}
+#side button.nb{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:none;border:0;border-radius:11px;padding:9px 12px;font-weight:700;font-size:14px;color:rgba(255,255,255,.88);position:relative}
+#side button.nb:hover{background:rgba(255,255,255,.1)}
+#side button.nb.on{background:rgba(255,255,255,.17);color:#fff}
+#side button.nb.on::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:5px;border-radius:0 5px 5px 0;background:var(--y)}
+.me{margin-top:auto;padding:14px 8px 0;font-size:11px;color:rgba(255,255,255,.7);word-break:break-all}
+.me .btn.sub{color:#fff;border-color:rgba(255,255,255,.35)}
+.bd{display:inline-block;min-width:18px;padding:1px 6px;border-radius:999px;background:#e5483a;color:#fff;font-size:11px;font-weight:800;text-align:center}
 .mainwrap{flex:1;min-width:0}
-#topwrap{position:sticky;top:0;z-index:5;background:var(--bg)}
-#top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:18px 24px 10px;padding-top:max(18px,env(safe-area-inset-top))}
-#crumb{font-size:12px;color:var(--sub);font-weight:700}
-#title{margin:2px 0 0;font-size:24px;letter-spacing:-.01em}
-#subnav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:0 24px 8px}
+#topwrap{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 80%,rgba(0,0,0,0))}
+#modebar{height:5px;background:linear-gradient(90deg,var(--m1),var(--m2))}
+#top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 28px 10px;padding-top:max(14px,env(safe-area-inset-top))}
+#top .mk{display:none}
+#crumb{font-size:12px;color:var(--sub);font-weight:800;letter-spacing:.04em}
+#title{margin:1px 0 0;font-size:25px;letter-spacing:-.01em}
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.btn.lo{white-space:nowrap}
+#crumb,#title{white-space:nowrap}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;color:var(--sub);white-space:nowrap}
+.seg button.on{background:var(--acc);color:var(--acc-ink)}
+#subnav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:0 28px 10px}
 #subnav:empty{display:none}
-.sn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;flex:none}
+.sn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800;flex:none}
 .sn.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-main{padding:4px 24px 60px;max-width:1040px}
+main{padding:6px 28px 70px;max-width:1080px}
 #bnav{display:none}
 .only-m{display:none}
 
 /* 共通の部品（各タブで使用） */
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:12px;box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px;box-shadow:var(--shadow)}
 .card:first-child{margin-top:4px}
 h2{font-size:16px;margin:0 0 4px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
@@ -63,7 +89,8 @@ h2{font-size:16px;margin:0 0 4px}
 .badge.pending,.badge.warn{color:var(--warn);border-color:var(--warn)}
 .badge.approved,.badge.ok{color:var(--ok);border-color:var(--ok)}
 .badge.rejected,.badge.bad{color:var(--bad);border-color:var(--bad)}
-input[type=text],input[type=search],input[type=date],input[type=datetime-local],input[type=number],select,textarea{width:100%;font:inherit;font-size:14px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=text],input[type=search],input[type=date],input[type=datetime-local],input[type=number],select,textarea{width:100%;font:inherit;font-size:14px;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 textarea{min-height:90px;resize:vertical}
 textarea.code{min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.5}
 label.f{display:block;font-size:12px;font-weight:800;color:var(--sub);margin:10px 0 4px}
@@ -81,74 +108,104 @@ label.f{display:block;font-size:12px;font-weight:800;color:var(--sub);margin:10p
 .kv{font-size:12px;line-height:1.55;word-break:break-all}.kv b{color:var(--sub)}
 
 /* ホーム画面 */
-.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 0 12px}
-.hello{margin:0;font-size:13px;color:var(--sub);font-weight:700}
-.hl{margin:2px 0 0;font-size:20px}
-.qa{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.qa button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;box-shadow:var(--shadow)}
-.qa button:hover{border-color:var(--acc);color:var(--acc)}
-.hgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.hgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
 .hgrid>.card{margin-top:0}
-.s12{grid-column:span 12}.s8{grid-column:span 8}.s6{grid-column:span 6}.s4{grid-column:span 4}.s3{grid-column:span 3}
-.ctitle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:13px;font-weight:800;color:var(--sub)}
-.att{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:var(--warn-soft);color:var(--ink);border-radius:12px;padding:11px 12px;margin-top:8px;font-weight:700;font-size:14px}
+.s12{grid-column:span 12}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s3{grid-column:span 3}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:24px 26px;color:#fff;background:linear-gradient(125deg,#0b3a27 0%,#136a45 55%,#2a9461 100%);box-shadow:0 10px 30px rgba(23,117,78,.28)}
+body[data-site=open] .hero{background:linear-gradient(125deg,#6b4a00 0%,#a87800 55%,#d79f00 100%);box-shadow:0 10px 30px rgba(168,120,0,.28)}
+.hero::before{content:"";position:absolute;inset:0;background-image:var(--hex);filter:invert(1);opacity:.6}
+.hero .wm{position:absolute;right:-26px;top:50%;width:260px;height:276px;transform:translateY(-50%) rotate(-6deg);opacity:.16;filter:brightness(0) invert(1)}
+.hero>*{position:relative}
+.hero .d{font-size:13px;font-weight:800;opacity:.85;letter-spacing:.04em}
+.hero h2{margin:4px 0 6px;font-size:26px;letter-spacing:-.01em}
+.hero .sum{margin:0 0 16px;font-size:15px;font-weight:700;line-height:1.6;max-width:30em;opacity:.95}
+.hero .qa{display:flex;flex-wrap:wrap;gap:8px}
+.hero .qa button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 15px;font-weight:800;font-size:13px;backdrop-filter:blur(4px)}
+.hero .qa button:hover{background:rgba(255,255,255,.26)}
+.hero .re{position:absolute;right:16px;top:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 13px;font-weight:800;font-size:12px}
+.hero .re:disabled{opacity:.5}
+.tile{position:relative;border-radius:20px;padding:16px 18px 14px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%);min-height:118px}
+.tile .l{font-size:12px;font-weight:800;opacity:.85;margin-bottom:6px;letter-spacing:.03em}
+.tile .v{font-size:36px;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.tile .v small{font-size:14px;font-weight:800;margin-left:2px}
+.tile .u{font-size:12px;font-weight:700;opacity:.85;margin-top:6px;min-height:16px}
+.tile.t1{background:var(--g1);color:#fff}
+.tile.t2{background:var(--g2);color:#06241a}
+.tile.t3{background:var(--y);color:#3a2a00}
+.tile.t4{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.tile.t4.alert{background:var(--warn-soft);box-shadow:inset 0 0 0 2px var(--warn)}
+.tile .na{color:inherit}
+.ctitle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;font-size:13px;font-weight:800;color:var(--sub);letter-spacing:.02em}
+.ctitle>span:first-child::before,.ctitle:not(:has(span))::before{content:"";display:inline-block;width:11px;height:12px;margin-right:8px;vertical-align:-1px;background:var(--acc);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.att{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;background:var(--warn-soft);color:var(--ink);border-radius:13px;padding:12px 13px;margin-top:8px;font-weight:700;font-size:14px;line-height:1.5}
 .att.info{background:var(--acc-soft)}
 .att.ok{background:var(--ok-soft);cursor:default}
-.att i{width:8px;height:8px;border-radius:50%;background:var(--warn);flex:none}
+.att i{width:12px;height:13px;background:var(--warn);flex:none;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .att.info i{background:var(--acc)}
 .att.ok i{background:var(--ok)}
-.att:first-of-type{margin-top:0}
-.stat .v{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
-.stat .l{font-size:12px;font-weight:800;color:var(--sub);margin-bottom:6px}
-.stat .u{font-size:12px;color:var(--sub);margin-top:4px;min-height:16px}
+#h-att>.att:first-child{margin-top:0}
 .na{font-size:12px;color:var(--bad);font-weight:700}
 .sk{color:var(--sub)}
-.bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:6px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:168px;padding-top:6px}
 .bars .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
-.bars .b{width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:var(--bar);min-height:3px}
-.bars .c.today .b{background:var(--acc)}
+.bars .b{width:100%;max-width:46px;background:var(--bar);min-height:4px;clip-path:polygon(0 9px,50% 0,100% 9px,100% 100%,0 100%)}
+.bars .c.today .b{background:var(--hi)}
 .bars .n{font-size:12px;font-weight:800;margin-bottom:4px}
 .bars .d{font-size:11px;color:var(--sub);margin-top:6px;font-weight:700}
 .pr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;border-top:1px solid var(--line);padding:12px 2px}
-.pr:first-of-type{border-top:0}
+#h-pub>.pr:first-child{border-top:0}
 .pr .pl{font-weight:800;font-size:14px}
 .pr .ps{font-size:12px;color:var(--sub);margin-top:2px}
 .pr .pm{flex:1;min-width:0}
 .pr .pv{font-weight:800;font-size:14px;text-align:right;flex:none}
 .pr:hover .pl{color:var(--acc)}
 .mds{display:flex;flex-wrap:wrap;gap:6px}
-.md{font-size:12px;font-weight:800;border-radius:999px;padding:5px 11px;border:1px solid var(--line);color:var(--sub);background:none}
-.md.on{background:var(--ok-soft);color:var(--ok);border-color:transparent}
-.md.off{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.md{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;border-radius:999px;padding:5px 11px;background:var(--ok-soft);color:var(--ok)}
+.md::before{content:"";width:9px;height:10px;background:currentColor;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.md.off{background:var(--warn-soft);color:var(--warn)}
 .sec .e{font-size:12px;line-height:1.55;border-top:1px solid var(--line);padding:9px 0;word-break:break-all}
-.sec .e:first-of-type{border-top:0}
+#h-sec>.e:first-child{border-top:0;padding-top:0}
 .sec .e b{color:var(--sub)}
-.soon{margin:0;padding:0;list-style:none;font-size:13px;line-height:1.7}
-.soon li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line)}
-.soon li:first-child{border-top:0}
-.soon li span{color:var(--sub)}
+.soon{margin:0;padding:0;list-style:none;font-size:13px;line-height:1.65}
+.soon li{display:flex;flex-direction:column;padding:8px 0;border-top:1px solid var(--line)}
+.soon li:first-child{border-top:0;padding-top:0}
+.soon li span{color:var(--sub);font-size:12px}
+.pending-box{text-align:center;padding:30px 18px}
+.pending-box .lg{width:84px;height:88px;margin:0 auto 12px;opacity:.9}
+.pending-box h2{font-size:18px;margin-bottom:8px}
 
 @media (max-width:899px){
  .shell{display:block}
  #side{display:none}
- #top{padding:14px 16px 8px;padding-top:max(14px,env(safe-area-inset-top))}
- #title{font-size:21px}
- #subnav{padding:0 16px 8px}
- main{padding:4px 16px calc(96px + env(safe-area-inset-bottom))}
+ #top{padding:12px 16px 8px;padding-top:max(12px,env(safe-area-inset-top))}
+ #top .mk{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#fff;box-shadow:var(--shadow);flex:none}
+ #top .mk .lg{width:26px;height:28px}
+ #top .ttl{display:flex;align-items:center;gap:10px;min-width:0}
+ #title{font-size:20px}
+ #subnav{padding:0 16px 10px}
+ main{padding:6px 16px calc(100px + env(safe-area-inset-bottom))}
  .only-m{display:inline-block}
- #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .hero{padding:20px 18px;border-radius:22px}
+ .hero h2{font-size:22px}
+ .hero .wm{width:190px;height:202px;right:-40px;opacity:.16}
+ #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
  #bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;border-radius:10px;padding:6px 2px;font-size:11px;font-weight:800;color:var(--sub);position:relative}
  #bnav button.on{color:var(--acc)}
+ #bnav button.on::before{content:"";position:absolute;top:-8px;width:30px;height:4px;border-radius:0 0 5px 5px;background:var(--acc)}
  #bnav .bd{position:absolute;top:0;left:calc(50% + 6px);font-size:10px;min-width:16px;padding:0 5px}
  .grid2{grid-template-columns:1fr}
- .s8,.s6,.s4{grid-column:span 12}
+ .s7,.s6,.s5{grid-column:span 12}
  .s3{grid-column:span 6}
+ .tile .v{font-size:30px}
+ .seg button{padding:6px 11px;font-size:12px}
 }
 </style>
 </head>
-<body>
-<div id="v-boot" class="center"><p class="note">読み込んでいます…</p></div>
+<body data-site="main">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="64 52 384 408"><g stroke-linejoin="round" stroke-linecap="round" stroke-width="12"><polygon fill="#17754e" stroke="#17754e" points="110,146 255,73 402,148 347,178 255,132 163,180"/><polygon fill="#17754e" stroke="#17754e" points="86,170 157,204 157,302 86,338"/><polygon fill="#41ad77" stroke="#41ad77" points="426,170 355,204 355,302 426,338"/><polygon fill="#fbc438" stroke="#fbc438" points="112,356 163,330 256,370 349,330 400,356 256,440"/><polygon fill="#17754e" stroke="#17754e" points="192,206 256,175 322,206 257,238"/><polygon fill="#fcc73f" stroke="#fcc73f" points="186,222 248,254 248,330 186,298"/><polygon fill="#41ad77" stroke="#41ad77" points="267,254 328,222 328,298 267,330"/></g></symbol></svg>
+<div id="v-boot" class="center"><svg class="lg" viewBox="64 52 384 408"><use href="#lg"/></svg><p class="note">読み込んでいます…</p></div>
 <div id="v-login" class="center hide">
+  <svg class="lg" viewBox="64 52 384 408"><use href="#lg"/></svg>
   <h1>学習ProMaster 管理</h1>
   <p class="note">管理者の Google アカウントでログインしてください。</p>
   <button id="login" class="btn">Google でログイン</button>
@@ -156,17 +213,18 @@ label.f{display:block;font-size:12px;font-weight:800;color:var(--sub);margin:10p
 </div>
 <div id="v-app" class="shell hide">
   <aside id="side">
-    <div class="brand"><i>P</i><b>学習ProMaster<small>管理</small></b></div>
+    <div class="brand"><span class="bmk"><svg class="lg" viewBox="64 52 384 408"><use href="#lg"/></svg></span><b>学習ProMaster<small>管理</small></b></div>
     <div id="navlist"></div>
     <div class="me"><span id="who"></span><br><button class="btn sub sm lo" style="margin-top:8px">ログアウト</button></div>
   </aside>
   <div class="mainwrap">
     <div id="topwrap">
-    <header id="top">
-      <div><div id="crumb"></div><h1 id="title"></h1></div>
-      <button class="btn sub sm lo only-m">ログアウト</button>
-    </header>
-    <div id="subnav"></div>
+      <div id="modebar"></div>
+      <header id="top">
+        <div class="ttl"><span class="mk"><svg class="lg" viewBox="64 52 384 408"><use href="#lg"/></svg></span><div><div id="crumb"></div><h1 id="title"></h1></div></div>
+        <div class="tools"><div class="seg" id="seg" role="group" aria-label="操作するサイト"><button data-site="main">橘用</button><button data-site="open">公開用</button></div><button class="btn sub sm lo only-m">ログアウト</button></div>
+      </header>
+      <div id="subnav"></div>
     </div>
     <main id="main"></main>
   </div>
@@ -185,6 +243,8 @@ const firebaseConfig = {
   appId: "1:935863155113:web:78bec2acf34709df976cb8"
 };
 const API = 'https://promaster-admin-api.gakushupromasterkoushiki.workers.dev';
+let SITE = 'main'; try { if (localStorage.getItem('site') === 'open') SITE = 'open'; } catch (e) {}
+let OPEN_READY = false;
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const $ = id => document.getElementById(id);
@@ -192,7 +252,7 @@ const show = id => { for (const v of ['v-boot', 'v-login', 'v-app']) $(v).classL
 async function api(path, opt = {}) {
   const u = auth.currentUser; if (!u) throw new Error('login');
   const tk = await u.getIdToken();
-  const r = await fetch(API + path, { method: opt.method || 'GET', headers: { Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' }, body: opt.body ? JSON.stringify(opt.body) : undefined });
+  const r = await fetch(API + path, { method: opt.method || 'GET', headers: Object.assign({ Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' }, SITE === 'open' && !opt.noSite ? { 'X-Site': 'open' } : {}), body: opt.body ? JSON.stringify(opt.body) : undefined });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error(j.error || 'http'); e.status = r.status; e.code = j.error; throw e; }
   return j;
@@ -225,12 +285,12 @@ try { await getRedirectResult(auth); } catch (e) {}
 onAuthStateChanged(auth, async u => {
   if (!u) { show('v-login'); return; }
   show('v-boot');
-  try { const me = await api('/me'); $('who').textContent = me.email || ''; buildNav(); show('v-app'); openTab('home'); refreshBadge(); }
+  try { const me = await api('/me', { noSite: true }); $('who').textContent = me.email || ''; OPEN_READY = !!me.open; applySite(); buildNav(); show('v-app'); openTab('home'); refreshBadge(); }
   catch (e) { await signOut(auth).catch(() => {}); show('v-login'); say($('login-msg'), e && e.status === 403 ? 'このアカウントでは入れません。' : '確認できませんでした。しばらくしてから、もう一度お試しください。'); }
 });
 
 
-/* ---- 構造：4つの区分 ---- */
+/* ---- 構造：4つの区分と、2つのモード（橘用・公開用） ---- */
 const IC = {
   home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   in: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
@@ -239,49 +299,70 @@ const IC = {
   go: '<path d="M9 6l6 6-6 6"/>'
 };
 const svg = k => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const LOGO = cls => `<svg class="lg ${cls || ''}" viewBox="64 52 384 408" aria-hidden="true"><use href="#lg"/></svg>`;
 const GROUPS = [{ id: 'home', l: 'ホーム' }, { id: 'in', l: '受付' }, { id: 'ct', l: '内容' }, { id: 'st', l: '状況' }];
+/* only: 'main'（橘用）だけで使う項目。書かなければ、両方で使う */
 const TABS = [
   { id: 'home', g: 'home', l: 'ホーム', f: tHome },
-  { id: 'req', g: 'in', l: '申請', f: tReq }, { id: 'mem', g: 'in', l: 'メンバー', f: tMem }, { id: 'usr', g: 'in', l: 'ユーザー', f: tUsr },
-  { id: 'cls', g: 'ct', l: 'クラス', f: tCls }, { id: 'sch', g: 'ct', l: '予定', f: tSch }, { id: 'sea', g: 'ct', l: '期間限定', f: tSea },
+  { id: 'req', g: 'in', l: '申請', f: tReq, only: 'main' }, { id: 'mem', g: 'in', l: 'メンバー', f: tMem, only: 'main' }, { id: 'usr', g: 'in', l: 'ユーザー', f: tUsr },
+  { id: 'cls', g: 'ct', l: 'クラス', f: tCls, only: 'main' }, { id: 'sch', g: 'ct', l: '予定', f: tSch, only: 'main' }, { id: 'sea', g: 'ct', l: '期間限定', f: tSea },
   { id: 'sec', g: 'ct', l: 'セクション', f: tSec }, { id: 'ann', g: 'ct', l: 'お知らせ', f: tAnn }, { id: 'trm', g: 'ct', l: '利用規約', f: tTrm },
   { id: 'mod', g: 'ct', l: 'モード', f: tMod }, { id: 'voc', g: 'ct', l: '単語帳', f: tVoc }, { id: 'lnk', g: 'ct', l: 'よく使うサイト', f: tLnk },
   { id: 'dat', g: 'ct', l: 'データ', f: tDat },
   { id: 'use', g: 'st', l: '利用状況', f: tUse }, { id: 'fbk', g: 'st', l: '意見・アンケート', f: tFbk }
 ];
-const gtab = g => { let v = ''; try { v = localStorage.getItem('tab-' + g) || ''; } catch (e) {} return TABS.some(x => x.id === v && x.g === g) ? v : TABS.find(x => x.g === g).id; };
+const siteOk = t => !t.only || t.only === SITE;
+const tabsOf = g => TABS.filter(x => x.g === g && siteOk(x));
+const gtab = g => { let v = ''; try { v = localStorage.getItem('tab-' + g) || ''; } catch (e) {} const ts = tabsOf(g); return ts.some(x => x.id === v) ? v : ts[0].id; };
 const bdHtml = id => id === 'req' ? ' <span class="bd hide" data-bd="req"></span>' : '';
 function buildNav() {
   let h = '';
   GROUPS.forEach(g => {
-    const ts = TABS.filter(x => x.g === g.id);
+    const ts = tabsOf(g.id);
     if (g.id === 'home') { h += `<button class="nb" data-t="home">${esc(g.l)}</button>`; return; }
     h += `<div class="grp">${esc(g.l)}</div>` + ts.map(t => `<button class="nb" data-t="${t.id}"><span>${esc(t.l)}</span>${bdHtml(t.id)}</button>`).join('');
   });
   $('navlist').innerHTML = h;
-  $('bnav').innerHTML = GROUPS.map(g => `<button data-g="${g.id}">${svg(g.id)}<span>${esc(g.l)}</span>${g.id === 'in' ? '<span class="bd hide" data-bd="req"></span>' : ''}</button>`).join('');
+  $('bnav').innerHTML = GROUPS.map(g => `<button data-g="${g.id}">${svg(g.id)}<span>${esc(g.l)}</span>${g.id === 'in' && SITE === 'main' ? '<span class="bd hide" data-bd="req"></span>' : ''}</button>`).join('');
 }
 function setBadge(n) { document.querySelectorAll('[data-bd="req"]').forEach(e => { e.textContent = n > 99 ? '99+' : n; e.classList.toggle('hide', !n); }); }
-async function refreshBadge() { try { const r = await api('/site/requests'); setBadge(r.items.filter(x => x.status === 'pending').length); } catch (e) {} }
+async function refreshBadge() { if (SITE !== 'main') { setBadge(0); return; } try { const r = await api('/site/requests'); if (SITE === 'main') setBadge(r.items.filter(x => x.status === 'pending').length); } catch (e) {} }
+function applySite() {
+  document.body.dataset.site = SITE;
+  document.querySelectorAll('#seg [data-site]').forEach(b => b.classList.toggle('on', b.dataset.site === SITE));
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = SITE === 'open' ? '#a87800' : '#17754e';
+}
+async function setSite(s) {
+  if (s === SITE) return;
+  SITE = s; try { localStorage.setItem('site', s); } catch (e) {}
+  applySite(); buildNav(); setBadge(0);
+  const cur = TABS.find(x => x.id === curTab);
+  openTab(cur && siteOk(cur) ? cur.id : 'home'); refreshBadge();
+}
 let curTab = '';
 async function openTab(id) {
-  const t = TABS.find(x => x.id === id) || TABS[0]; curTab = t.id;
+  let t = TABS.find(x => x.id === id) || TABS[0]; if (!siteOk(t)) t = TABS[0]; curTab = t.id;
   try { localStorage.setItem('tab-' + t.g, t.id); } catch (e) {}
-  const g = GROUPS.find(x => x.id === t.g);
+  const g = GROUPS.find(x => x.id === t.g), sn = SITE === 'open' ? '公開用' : '橘用';
   document.querySelectorAll('#navlist [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t.id));
   document.querySelectorAll('#bnav [data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === t.g));
-  $('crumb').textContent = t.g === 'home' ? '学習ProMaster 管理' : g.l;
+  $('crumb').textContent = sn + '　' + (t.g === 'home' ? '管理' : g.l);
   $('title').textContent = t.l;
-  const sibs = TABS.filter(x => x.g === t.g);
+  const sibs = tabsOf(t.g);
   $('subnav').innerHTML = sibs.length > 1 ? sibs.map(x => `<button class="sn${x.id === t.id ? ' on' : ''}" data-t="${x.id}">${esc(x.l)}</button>`).join('') : '';
   const on = $('subnav').querySelector('.on'); if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
   window.scrollTo(0, 0);
   main().onclick = null;
+  if (SITE === 'open' && !OPEN_READY) {
+    main().innerHTML = `<div class="card pending-box">${LOGO()}<h2>公開用は、まだ準備中です</h2><p class="note">公開用の Firebase と Worker を作って、この開発者サイトにつなぐと、ここで公開用を管理できるようになります。つなぐ手順は、そのときに、1つずつご案内します。いまは、橘用だけが使えます。</p><button class="btn" data-site="main">橘用に戻る</button></div>`;
+    return;
+  }
   main().innerHTML = `<div class="card"><h2>${esc(t.l)}</h2><p class="note">読み込んでいます…</p></div>`;
   try { await t.f(); } catch (e) { if (curTab === t.id) main().innerHTML = `<div class="card"><h2>${esc(t.l)}</h2><p class="msg err">読み込めませんでした。</p></div>`; }
 }
 document.addEventListener('click', e => {
   if ($('v-app').classList.contains('hide')) return;
+  const sb = e.target.closest('button[data-site]'); if (sb) { setSite(sb.dataset.site); return; }
   const go = e.target.closest('[data-go]'); if (go) { openTab(go.dataset.go); return; }
   const t = e.target.closest('[data-t]'); if (t) { openTab(t.dataset.t); return; }
   const g = e.target.closest('#bnav [data-g]'); if (g) openTab(gtab(g.dataset.g));
@@ -291,36 +372,44 @@ document.addEventListener('click', e => {
 const jstDay = n => new Date(Date.now() + 9 * 3600e3 - n * 86400e3).toISOString().slice(0, 10);
 let homeRun = 0;
 async function tHome() {
-  const run = ++homeRun;
-  const jn = new Date(Date.now() + 9 * 3600e3);
+  const run = ++homeRun, M = SITE === 'main';
+  const jn = new Date(Date.now() + 9 * 3600e3), hr = jn.getUTCHours();
   const dateStr = (jn.getUTCMonth() + 1) + '月' + jn.getUTCDate() + '日（' + '日月火水木金土'[jn.getUTCDay()] + '）';
+  const hello = hr < 11 ? 'おはようございます' : hr < 18 ? 'おつかれさまです' : 'こんばんは';
   const live = () => run === homeRun && curTab === 'home';
   const pend = p => p.then(v => ({ ok: true, v }), () => ({ ok: false }));
+  const NO = Promise.resolve({ ok: false });
   const NA = '<span class="na">取得できません</span>';
   const SK = '<span class="sk">…</span>';
+  const unit = u => `<small>${u}</small>`;
 
   main().innerHTML = `
-  <div class="hero"><div><p class="hello">${dateStr}</p><h2 class="hl">いまの状況</h2></div><button class="btn sub sm" id="hre">更新</button></div>
-  <div class="qa"><button data-go="req">申請を確認</button><button data-go="ann">お知らせを出す</button><button data-go="sch">予定を追加</button><button data-go="mod">機能のオン・オフ</button></div>
   <div class="hgrid">
-    <div class="card s12"><div class="ctitle">対応が必要なこと</div><div id="h-att">${SK}</div></div>
-    <div class="card s3 stat"><div class="l">今日の利用</div><div class="v" id="st-use">${SK}</div><div class="u" id="st-use-u"></div></div>
-    <div class="card s3 stat"><div class="l">メンバー</div><div class="v" id="st-mem">${SK}</div><div class="u">承認済みの会員</div></div>
-    <div class="card s3 stat"><div class="l">アカウント</div><div class="v" id="st-acc">${SK}</div><div class="u" id="st-acc-u"></div></div>
-    <div class="card s3 stat"><div class="l">承認待ち</div><div class="v" id="st-req">${SK}</div><div class="u" id="st-req-u"></div></div>
-    <div class="card s8"><div class="ctitle"><span>利用の推移（7日間）</span><span id="ch-sum"></span></div><div id="h-chart" class="bars">${SK}</div></div>
-    <div class="card s4"><div class="ctitle"><span>機能のオン・オフ</span><button class="sn" data-go="mod">変更</button></div><div id="h-modes" class="mds">${SK}</div></div>
-    <div class="card s6"><div class="ctitle">会員サイトに出ている内容</div><div id="h-pub"></div></div>
-    <div class="card s6 sec"><div class="ctitle">安全の記録（新しい順）</div><div id="h-sec">${SK}</div></div>
-    <div class="card s12"><div class="ctitle">まだつながっていないもの</div>
-      <ul class="soon"><li><b>AIの利用量</b><span>会員サイトの Worker との連携が必要です</span></li><li><b>自動点検の結果</b><span>会員サイトの Worker との連携が必要です</span></li><li><b>アクセスログ</b><span>会員サイトの Worker との連携が必要です</span></li></ul></div>
+    <div class="hero s12">${LOGO('wm')}
+      <button class="re" id="hre">更新</button>
+      <div class="d">${dateStr}　${M ? '橘用' : '公開用'}</div>
+      <h2>${hello}</h2>
+      <p class="sum" id="h-sum">状況を確認しています…</p>
+      <div class="qa">${M ? '<button data-go="req">申請を確認</button>' : ''}<button data-go="ann">お知らせを出す</button>${M ? '<button data-go="sch">予定を追加</button>' : ''}<button data-go="mod">機能のオン・オフ</button></div>
+    </div>
+    <div class="tile t1 ${M ? 's3' : 's6'}"><div class="l">今日の利用</div><div class="v" id="st-use">${SK}</div><div class="u" id="st-use-u"></div></div>
+    ${M ? `<div class="tile t2 s3"><div class="l">メンバー</div><div class="v" id="st-mem">${SK}</div><div class="u">承認済みの会員</div></div>` : ''}
+    <div class="tile t3 ${M ? 's3' : 's6'}"><div class="l">アカウント</div><div class="v" id="st-acc">${SK}</div><div class="u" id="st-acc-u"></div></div>
+    ${M ? `<div class="tile t4 s3" id="tl-req"><div class="l">承認待ち</div><div class="v" id="st-req">${SK}</div><div class="u" id="st-req-u"></div></div>` : ''}
+    <div class="card s5"><div class="ctitle"><span>対応が必要なこと</span></div><div id="h-att">${SK}</div></div>
+    <div class="card s7"><div class="ctitle"><span>利用の推移（7日間）</span><span id="ch-sum"></span></div><div id="h-chart" class="bars">${SK}</div></div>
+    <div class="card s7"><div class="ctitle"><span>${M ? '会員サイトに出ている内容' : '公開用に出ている内容'}</span></div><div id="h-pub"></div></div>
+    <div class="card s5"><div class="ctitle"><span>機能のオン・オフ</span><button class="sn" data-go="mod">変更</button></div><div id="h-modes" class="mds">${SK}</div></div>
+    <div class="card s7 sec"><div class="ctitle"><span>安全の記録（新しい順）</span></div><div id="h-sec">${SK}</div></div>
+    <div class="card s5"><div class="ctitle"><span>まだつながっていないもの</span></div>
+      <ul class="soon"><li><b>AIの利用量</b><span>Worker どうしの連携が必要です</span></li><li><b>自動点検の結果</b><span>Worker どうしの連携が必要です</span></li><li><b>アクセスログ</b><span>Worker どうしの連携が必要です</span></li></ul></div>
   </div>`;
   $('hre').onclick = () => { $('hre').disabled = true; tHome(); };
 
   /* 取得（それぞれ独立。失敗しても、ほかは表示する） */
   const P = {
-    req: pend(api('/site/requests')), mem: pend(api('/site/members')), usr: pend(api('/site/users')),
-    pc: pend(pcGet()), cls: pend(kvGet('protected', 'classes', [])), sch: pend(kvGet('protected', 'globalSchedules', [])),
+    req: M ? pend(api('/site/requests')) : NO, mem: M ? pend(api('/site/members')) : NO, usr: pend(api('/site/users')),
+    pc: pend(pcGet()), cls: M ? pend(kvGet('protected', 'classes', [])) : NO, sch: M ? pend(kvGet('protected', 'globalSchedules', [])) : NO,
     lnk: pend(kvGet('protected', 'links', [])), voc: pend(api('/site/vocab')),
     fb: pend(api('/site/list/feedback')), sv: pend(api('/site/list/survey_responses')), se: pend(api('/site/list/security_events')),
     days: Promise.all([0, 1, 2, 3, 4, 5, 6].map(n => pend(api('/site/usage?day=' + jstDay(n)))))
@@ -330,32 +419,41 @@ async function tHome() {
 
   /* 数字 */
   P.days.then(ds => { if (!live()) return; const t = ds[0], y = ds[1];
-    el('st-use').innerHTML = t.ok ? t.v.items.length + '<small style="font-size:14px;font-weight:800">人</small>' : NA;
+    el('st-use').innerHTML = t.ok ? t.v.items.length + unit('人') : NA;
     el('st-use-u').textContent = y.ok ? '昨日 ' + y.v.items.length + '人' : ''; });
-  fill('st-mem', P.mem, v => v.items.length + '<small style="font-size:14px;font-weight:800">人</small>');
-  fill('st-acc', P.usr, v => v.items.length + '<small style="font-size:14px;font-weight:800">件</small>');
+  if (M) fill('st-mem', P.mem, v => v.items.length + unit('人'));
+  fill('st-acc', P.usr, v => v.items.length + unit('件'));
   P.usr.then(r => { if (live() && r.ok && el('st-acc-u')) el('st-acc-u').textContent = '開発者 ' + r.v.items.filter(x => x.official).length + '人'; });
-  P.req.then(r => { if (!live()) return; const p = r.ok ? r.v.items.filter(x => x.status === 'pending').length : 0;
-    el('st-req').innerHTML = r.ok ? p + '<small style="font-size:14px;font-weight:800">件</small>' : NA;
-    el('st-req-u').textContent = r.ok ? 'これまでの申請 ' + r.v.items.length + '件' : ''; if (r.ok) setBadge(p); });
+  if (M) P.req.then(r => { if (!live()) return; const p = r.ok ? r.v.items.filter(x => x.status === 'pending').length : 0;
+    el('st-req').innerHTML = r.ok ? p + unit('件') : NA;
+    el('st-req-u').textContent = r.ok ? 'これまでの申請 ' + r.v.items.length + '件' : '';
+    el('tl-req').classList.toggle('alert', p > 0); if (r.ok) setBadge(p); });
+
+  /* ひとこと */
+  Promise.all([P.req, P.days]).then(([rq, ds]) => { if (!live()) return;
+    const parts = []; const p = rq.ok ? rq.v.items.filter(x => x.status === 'pending').length : 0;
+    if (M) parts.push(rq.ok ? (p ? '承認待ちの申請が ' + p + '件あります。' : '急ぎの対応は、ありません。') : '');
+    else parts.push('公開用の状況です。');
+    if (ds[0].ok) parts.push('今日は ' + ds[0].v.items.length + '人が使っています。');
+    el('h-sum').textContent = parts.filter(Boolean).join('') || 'いまの状況をまとめました。'; });
 
   /* 利用の推移 */
   P.days.then(ds => { if (!live()) return;
     const vals = ds.map(d => d.ok ? d.v.items.length : null).reverse(); const max = Math.max(1, ...vals.map(v => v || 0));
     el('h-chart').innerHTML = vals.map((v, i) => { const n = 6 - i, day = jstDay(n).slice(5).replace('-', '/');
-      return `<div class="c${n === 0 ? ' today' : ''}"><div class="n">${v == null ? '−' : v}</div><div class="b" style="height:${v ? Math.max(4, Math.round(v / max * 100)) : 0}%"></div><div class="d">${day}</div></div>`; }).join('');
+      return `<div class="c${n === 0 ? ' today' : ''}"><div class="n">${v == null ? '−' : v}</div><div class="b" style="height:${v ? Math.max(6, Math.round(v / max * 100)) : 0}%"></div><div class="d">${day}</div></div>`; }).join('');
     const sum = vals.reduce((a, v) => a + (v || 0), 0); el('ch-sum').textContent = '延べ ' + sum + '人'; });
 
   /* 機能のオン・オフ */
   fill('h-modes', P.pc, pc => { const fl = pc.featureFlags && typeof pc.featureFlags === 'object' ? pc.featureFlags : {};
-    return MODES.map(([k, l]) => `<span class="md ${fl[k] === false ? 'off' : 'on'}">${esc(l.replace(/（.*）/, ''))}${fl[k] === false ? '：停止中' : ''}</span>`).join(''); });
+    return MODES.map(([k, l]) => `<span class="md ${fl[k] === false ? 'off' : ''}">${esc(l.replace(/（.*）/, ''))}${fl[k] === false ? '：停止中' : ''}</span>`).join(''); });
 
-  /* 会員サイトに出ている内容 */
+  /* 出ている内容 */
   const prow = (label, go, p, fn) => { const id = 'pr-' + label; p.then(r => { if (!live()) return; const e = el(id); if (!e) return; const o = r.ok ? fn(r.v) : { t: '', s: '取得できません' }; e.querySelector('.pv').innerHTML = o.t || ''; e.querySelector('.ps').innerHTML = o.s || ''; }); return `<button class="pr" id="${id}" data-go="${go}"><div class="pm"><div class="pl">${esc(label)}</div><div class="ps">${SK}</div></div><div class="pv"></div>${svg('go')}</button>`; };
   const today = jstDay(0), in14 = jstDay(-14);
-  el('h-pub').innerHTML =
+  el('h-pub').innerHTML = (M ?
     prow('クラス', 'cls', P.cls, a => ({ t: (Array.isArray(a) ? a.length : 0) + '件', s: (Array.isArray(a) ? a : []).slice(0, 4).map(c => esc(c.name)).join('・') || 'まだありません' })) +
-    prow('学校の予定', 'sch', P.sch, a => { a = (Array.isArray(a) ? a : []).filter(x => x.date >= today).sort((p, q2) => String(p.date).localeCompare(String(q2.date))); const w = a.filter(x => x.date <= in14).length; return { t: '14日以内 ' + w + '件', s: a.length ? '次：' + esc(a[0].date.slice(5).replace('-', '/')) + ' ' + esc(a[0].title) : '先の予定はありません' }; }) +
+    prow('学校の予定', 'sch', P.sch, a => { a = (Array.isArray(a) ? a : []).filter(x => x.date >= today).sort((p, q2) => String(p.date).localeCompare(String(q2.date))); const w = a.filter(x => x.date <= in14).length; return { t: '14日以内 ' + w + '件', s: a.length ? '次：' + esc(a[0].date.slice(5).replace('-', '/')) + ' ' + esc(a[0].title) : '先の予定はありません' }; }) : '') +
     prow('お知らせ', 'ann', P.pc, pc => { const a = Array.isArray(pc.announcements) ? pc.announcements : []; return { t: a.length + '件', s: a.length ? esc(a[0].title) : 'まだありません' }; }) +
     prow('利用規約', 'trm', P.pc, pc => { const t = pc.termsConfig && typeof pc.termsConfig === 'object' ? pc.termsConfig : null; return { t: t ? '独自' : '標準', s: t ? '版 ' + esc(t.version) : 'アプリ内蔵の規約を使用' }; }) +
     prow('単語帳', 'voc', P.voc, v => { const c = id => (v.items.find(x => x.id === id) || {}).count || 0; const none = !c('T1900') || !c('T1200') || !c('KOBUN'); return { t: none ? '<span class="badge warn" style="margin:0">未取り込みあり</span>' : '', s: 'ターゲット1900＝' + c('T1900') + '語 / 1200＝' + c('T1200') + '語 / 古文＝' + c('KOBUN') + '語' }; }) +
@@ -369,11 +467,11 @@ async function tHome() {
   Promise.all([P.req, P.pc, P.fb, P.sv, P.se]).then(([rq, pc, fb, sv, se]) => { if (!live()) return;
     const items = [], wk = Date.now() - 7 * 86400e3;
     const recent = r => r.ok ? r.v.items.filter(x => { const d = new Date(x.createdAt || x.at || x.t || ''); return !isNaN(d) && d.getTime() >= wk; }).length : 0;
-    if (rq.ok) { const n = rq.v.items.filter(x => x.status === 'pending').length; if (n) items.push(['', n + '件の学籍番号の申請が、承認待ちです', 'req']); }
+    if (M && rq.ok) { const n = rq.v.items.filter(x => x.status === 'pending').length; if (n) items.push(['', n + '件の学籍番号の申請が、承認待ちです', 'req']); }
     if (pc.ok) { const fl = pc.v.featureFlags && typeof pc.v.featureFlags === 'object' ? pc.v.featureFlags : {}; const off = MODES.filter(([k]) => fl[k] === false).map(([, l]) => l.replace(/（.*）/, '')); if (off.length) items.push(['info', '停止中の機能：' + off.join('、'), 'mod']); }
     const f = recent(fb) + recent(sv); if (f) items.push(['info', '直近7日に、意見・アンケートが ' + f + '件届いています', 'fbk']);
     const s = recent(se); if (s) items.push(['info', '直近7日の安全の記録が ' + s + '件あります（下の一覧で確認できます）', '']);
-    if (![rq, pc, fb, sv, se].every(r => r.ok)) items.push(['info', '一部の情報を取得できませんでした。「更新」を押してみてください', '']);
+    if (![M ? rq : { ok: true }, pc, fb, sv, se].every(r => r.ok)) items.push(['info', '一部の情報を取得できませんでした。「更新」を押してみてください', '']);
     el('h-att').innerHTML = items.length ? items.map(([c, t, go]) => `<button class="att ${c}" ${go ? `data-go="${go}"` : 'style="cursor:default"'}><i></i><span>${esc(t)}</span></button>`).join('') : '<div class="att ok"><i></i><span>いま、対応が必要なことはありません。</span></div>'; });
 
   Promise.all(Object.values(P).flat()).then(() => { const b = el('hre'); if (b) b.disabled = false; });
