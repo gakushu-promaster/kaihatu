@@ -214,9 +214,9 @@ label.f{display:block;font-size:12px;font-weight:800;color:var(--sub);margin:10p
 </head>
 <body data-site="main">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="64 52 384 408"><g stroke-linejoin="round" stroke-linecap="round" stroke-width="12"><polygon style="fill:var(--l1);stroke:var(--l1)" points="110,146 255,73 402,148 347,178 255,132 163,180"/><polygon style="fill:var(--l2);stroke:var(--l2)" points="86,170 157,204 157,302 86,338"/><polygon style="fill:var(--l3);stroke:var(--l3)" points="426,170 355,204 355,302 426,338"/><polygon style="fill:var(--l4);stroke:var(--l4)" points="112,356 163,330 256,370 349,330 400,356 256,440"/><polygon style="fill:var(--l5);stroke:var(--l5)" points="192,206 256,175 322,206 257,238"/><polygon style="fill:var(--l6);stroke:var(--l6)" points="186,222 248,254 248,330 186,298"/><polygon style="fill:var(--l7);stroke:var(--l7)" points="267,254 328,222 328,298 267,330"/></g></symbol></svg>
-<div id="v-boot" class="center"><svg class="lg" viewBox="64 52 384 408"><use href="#lg"/></svg><div class="cb"><p class="note">読み込んでいます…</p></div></div>
+<div id="v-boot" class="center"><svg class="lg"><use href="#lg" width="100%" height="100%"/></svg><div class="cb"><p class="note">読み込んでいます…</p></div></div>
 <div id="v-login" class="center hide">
-  <svg class="lg" viewBox="64 52 384 408"><use href="#lg"/></svg>
+  <svg class="lg"><use href="#lg" width="100%" height="100%"/></svg>
   <div class="cb">
     <h1>学習ProMaster 管理</h1>
     <p class="note" style="margin:0">管理者の Google アカウントでログインしてください。</p>
@@ -226,7 +226,7 @@ label.f{display:block;font-size:12px;font-weight:800;color:var(--sub);margin:10p
 </div>
 <div id="v-app" class="shell hide">
   <aside id="side">
-    <div class="brand"><span class="bmk"><svg class="lg" viewBox="64 52 384 408"><use href="#lg"/></svg></span><b>学習ProMaster<small>管理</small></b></div>
+    <div class="brand"><span class="bmk"><svg class="lg"><use href="#lg" width="100%" height="100%"/></svg></span><b>学習ProMaster<small>管理</small></b></div>
     <div id="navlist"></div>
     <div class="me"><span id="who"></span><br><button class="btn sub sm lo" style="margin-top:8px">ログアウト</button></div>
   </aside>
@@ -234,7 +234,7 @@ label.f{display:block;font-size:12px;font-weight:800;color:var(--sub);margin:10p
     <div id="topwrap">
       <div id="modebar"></div>
       <header id="top">
-        <div class="ttl"><span class="mk"><svg class="lg" viewBox="64 52 384 408"><use href="#lg"/></svg></span><div><div id="crumb"></div><h1 id="title"></h1></div></div>
+        <div class="ttl"><span class="mk"><svg class="lg"><use href="#lg" width="100%" height="100%"/></svg></span><div><div id="crumb"></div><h1 id="title"></h1></div></div>
         <div class="tools"><div class="seg" id="seg" role="group" aria-label="操作するサイト"><button data-site="main">橘用</button><button data-site="open">公開用</button></div><button class="btn sub sm lo only-m">ログアウト</button></div>
       </header>
       <div id="subnav"></div>
@@ -313,7 +313,7 @@ const IC = {
   go: '<path d="M9 6l6 6-6 6"/>'
 };
 const svg = k => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
-const LOGO = cls => `<svg class="lg ${cls || ''}" viewBox="64 52 384 408" aria-hidden="true"><use href="#lg"/></svg>`;
+const LOGO = cls => `<svg class="lg ${cls || ''}" aria-hidden="true"><use href="#lg" width="100%" height="100%"/></svg>`;
 const GROUPS = [{ id: 'home', l: 'ホーム' }, { id: 'in', l: '受付' }, { id: 'ct', l: '内容' }, { id: 'st', l: '状況' }];
 /* only: 'main'（橘用）だけで使う項目。書かなければ、両方で使う */
 const TABS = [
