@@ -93,10 +93,11 @@ main{padding:6px 28px 70px;max-width:1080px}
 h2{font-size:16px;margin:0 0 4px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
-.row .main{min-width:0}
+.row{flex-wrap:wrap}
+.row .main{min-width:0;flex:1 1 220px}
 .row .t{font-weight:800;font-size:15px}
 .row .s{font-size:12px;color:var(--sub);margin-top:2px;word-break:break-all}
-.acts{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.acts{display:flex;gap:6px;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .badge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:6px;border:1px solid var(--line);color:var(--sub)}
 .badge.pending,.badge.warn{color:var(--warn);border-color:var(--warn)}
 .badge.approved,.badge.ok{color:var(--ok);border-color:var(--ok)}
@@ -525,12 +526,12 @@ async function tMem() {
 /* ---- ユーザー ---- */
 async function tUsr() {
   const { items } = await api('/site/users');
-  main().innerHTML = card('ユーザー（' + items.length + '人）', '<input id="uq" type="search" placeholder="メール・名前・学籍番号・UIDで絞り込み" style="margin:8px 0"><div class="chips"><button class="chip on" data-f="">すべて</button><button class="chip" data-f="member">メンバー</button><button class="chip" data-f="nonmember">メンバー以外</button><button class="chip" data-f="official">開発者</button></div><div id="ul"></div><p class="msg"></p>', '<button class="btn sub sm" id="re">更新</button>');
+  main().innerHTML = card('ユーザー（' + items.length + '人）', '<input id="uq" type="search" placeholder="メール・名前・学籍番号・UIDで絞り込み" style="margin:8px 0"><div class="chips"><button class="chip on" data-f="">すべて</button><button class="chip" data-f="member">メンバー</button><button class="chip" data-f="nonmember">メンバー以外</button><button class="chip" data-f="official">開発者</button>' + (SITE === 'main' ? '<button class="chip" data-f="staff">スタッフ</button>' : '') + '</div><div id="ul"></div><p class="msg"></p>', '<button class="btn sub sm" id="re">更新</button>');
   let flt = '';
   const draw = () => {
     const k = q('#uq').value.trim().toLowerCase();
-    const rows = items.filter(x => (!k || [x.email, x.name, x.no, x.uid].some(v => String(v || '').toLowerCase().includes(k))) && (!flt || (flt === 'member' && x.member) || (flt === 'nonmember' && !x.member && !x.official) || (flt === 'official' && x.official)));
-    q('#ul').innerHTML = rows.length ? rows.slice(0, 300).map(x => `<div class="row" data-uid="${esc(x.uid)}"><div class="main"><div class="t">${esc(x.name || x.email || '（名前なし）')}${x.no ? '　' + esc(x.no) : ''}${x.member ? '<span class="badge ok">メンバー</span>' : ''}${x.official ? '<span class="badge warn">開発者</span>' : ''}</div><div class="s">${esc(x.email)}　登録 ${esc(fmt(x.created))}　最終 ${esc(fmt(x.last))}<br>${esc(x.uid)}</div></div><div class="acts"><button class="btn sub sm" data-a="off" data-on="${x.official ? 0 : 1}">${x.official ? '開発者を外す' : '開発者にする'}</button>${x.official ? '' : '<button class="btn bad sm" data-a="del">削除</button>'}</div></div>`).join('') + (rows.length > 300 ? '<p class="note">先頭の300人だけ表示しています。絞り込んでください。</p>' : '') : '<p class="note">該当する人がいません。</p>';
+    const rows = items.filter(x => (!k || [x.email, x.name, x.no, x.uid].some(v => String(v || '').toLowerCase().includes(k))) && (!flt || (flt === 'member' && x.member) || (flt === 'nonmember' && !x.member && !x.official) || (flt === 'official' && x.official) || (flt === 'staff' && x.staff)));
+    q('#ul').innerHTML = rows.length ? rows.slice(0, 300).map(x => `<div class="row" data-uid="${esc(x.uid)}"><div class="main"><div class="t">${esc(x.name || x.email || '（名前なし）')}${x.no ? '　' + esc(x.no) : ''}${x.member ? '<span class="badge ok">メンバー</span>' : ''}${x.official ? '<span class="badge warn">開発者</span>' : ''}${x.staff && SITE === 'main' ? '<span class="badge ok">スタッフ</span>' : ''}</div><div class="s">${esc(x.email)}　登録 ${esc(fmt(x.created))}　最終 ${esc(fmt(x.last))}<br>${esc(x.uid)}</div></div><div class="acts"><button class="btn sub sm" data-a="off" data-on="${x.official ? 0 : 1}">${x.official ? '開発者を外す' : '開発者にする'}</button>${SITE === 'main' ? `<button class="btn sub sm" data-a="stf" data-on="${x.staff ? 0 : 1}">${x.staff ? 'スタッフを外す' : 'スタッフにする'}</button>` : ''}${x.official ? '' : '<button class="btn bad sm" data-a="del">削除</button>'}</div></div>`).join('') + (rows.length > 300 ? '<p class="note">先頭の300人だけ表示しています。絞り込んでください。</p>' : '') : '<p class="note">該当する人がいません。</p>';
   };
   q('#uq').oninput = draw; q('#re').onclick = tUsr;
   main().onclick = async ev => {
@@ -539,6 +540,7 @@ async function tUsr() {
     const uid = b.closest('.row').dataset.uid, u = items.find(x => x.uid === uid);
     try {
       if (b.dataset.a === 'off') { const on = b.dataset.on === '1'; if (!confirm(on ? 'このアカウントを開発者にします。よろしいですか？' : '開発者を外します。よろしいですか？')) return; await api('/site/official', { method: 'POST', body: { uid, on } }); u.official = on; draw(); say(msgEl(), on ? '開発者にしました。' : '開発者を外しました。', true); }
+      else if (b.dataset.a === 'stf') { const on = b.dataset.on === '1'; if (!confirm(on ? 'このアカウントをスタッフにします。よろしいですか？' : 'スタッフを外します。よろしいですか？')) return; await api('/site/staff', { method: 'POST', body: { uid, on, name: u.name || String(u.email || '').split('@')[0] || 'スタッフ' } }); u.staff = on; draw(); say(msgEl(), on ? 'スタッフにしました。担当範囲は、スタッフ用ページで割り振ります。' : 'スタッフを外しました。', true); }
       else if (b.dataset.a === 'del') { if (!confirm('このアカウントと、その記録を、すべて消します。元に戻せません。よろしいですか？')) return; b.disabled = true; await api('/site/delete-user', { method: 'POST', body: { uid } }); items.splice(items.indexOf(u), 1); draw(); say(msgEl(), '削除しました。', true); }
     } catch (e) { say(msgEl(), e.code === 'official' ? '開発者のアカウントは、削除できません。' : '処理できませんでした。'); }
   };
