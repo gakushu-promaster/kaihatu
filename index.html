@@ -13,13 +13,22 @@
 --bg:#f3f6f1;--card:#fff;--ink:#12231a;--sub:#5d6e64;--line:#dbe4de;
 --acc:#17754e;--acc-ink:#fff;--acc-soft:#e1f2e9;--bar:#bde2cd;--hi:#fcc73f;
 --m1:#17754e;--m2:#41ad77;
+--l1:#17754e;--l2:#17754e;--l3:#41ad77;--l4:#fbc438;--l5:#17754e;--l6:#fcc73f;--l7:#41ad77;
+--c1:#17754e;--c2:#41ad77;--c2ink:#06241a;--c3:#fcc73f;
+--side:linear-gradient(172deg,#0b3a27 0%,#115c3c 55%,#17754e 100%);
+--hero:linear-gradient(125deg,#0b3a27 0%,#136a45 55%,#2a9461 100%);--heroshadow:0 10px 30px rgba(23,117,78,.28);--glow:rgba(23,117,78,.25);
 --warn:#a8480a;--warn-soft:#fff0d9;--ok:#17754e;--ok-soft:#e1f2e9;--bad:#c0362c;
 --shadow:0 1px 2px rgba(10,40,25,.05),0 6px 20px rgba(10,40,25,.05);
 --hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 2l25 14.5v29L28 60 3 45.5v-29zM28 60v34M3 45.5L-22 60M53 45.5L78 60' fill='none' stroke='%2317754e' stroke-opacity='.08' stroke-width='1.4'/%3E%3C/svg%3E")}
-body[data-site=open]{--acc:#8f6300;--acc-ink:#fff;--acc-soft:#fff2c9;--bar:#f6e0a0;--hi:#17754e;--m1:#e0a400;--m2:#fcc73f}
+body[data-site=open]{--acc:#2a62d6;--acc-ink:#fff;--acc-soft:#e6efff;--bar:#bfd5fb;--hi:#f34380;--m1:#3277ed;--m2:#f34380;
+--l1:#3277ed;--l2:#339cf6;--l3:#f34380;--l4:#fbc22e;--l5:#3477ef;--l6:#fbc330;--l7:#f34482;
+--c1:#3277ed;--c2:#f34380;--c2ink:#fff;--c3:#fbc22e;
+--side:linear-gradient(172deg,#0c2559 0%,#1b47ac 55%,#3277ed 100%);
+--hero:linear-gradient(125deg,#0c2559 0%,#2152c4 55%,#3a82f2 100%);--heroshadow:0 10px 30px rgba(50,119,237,.30);--glow:rgba(50,119,237,.28);
+--hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 2l25 14.5v29L28 60 3 45.5v-29zM28 60v34M3 45.5L-22 60M53 45.5L78 60' fill='none' stroke='%233277ed' stroke-opacity='.09' stroke-width='1.4'/%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){
 :root{--bg:#0b1511;--card:#13201a;--ink:#e8f1eb;--sub:#93a69b;--line:#23342a;--acc:#4fc58a;--acc-ink:#05140c;--acc-soft:#173326;--bar:#265a40;--warn:#f0a35a;--warn-soft:#2e2315;--ok:#4fc58a;--ok-soft:#173326;--bad:#f07a6e;--shadow:none}
-body[data-site=open]{--acc:#fcc73f;--acc-ink:#2b2000;--acc-soft:#3a3010;--bar:#6b5714;--hi:#4fc58a}}
+body[data-site=open]{--acc:#7fb0ff;--acc-ink:#06142e;--acc-soft:#14264d;--bar:#2b4a86;--hi:#ff6f9f}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
 body{min-height:100vh;background-image:var(--hex);background-attachment:fixed}
@@ -31,14 +40,17 @@ svg.ic{width:20px;height:20px;flex:none}
 .btn.bad{background:transparent;color:var(--bad);border:1px solid var(--bad)}
 .btn.sm{padding:7px 12px;font-size:13px;border-radius:9px}
 .btn:disabled{opacity:.45;cursor:default}
-.center{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:16px}
+.center{position:fixed;inset:0;text-align:center;overflow:auto}
+.center>.lg{position:absolute;left:50%;top:50%;width:110px;height:117px;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 22px var(--glow))}
+.center .cb{position:absolute;left:0;right:0;top:calc(50% + 84px);display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 20px}
 .center h1{margin:0;font-size:22px;letter-spacing:.01em}
-.center .lg{width:96px;height:100px;filter:drop-shadow(0 8px 18px rgba(23,117,78,.25))}
 .center .btn{padding:12px 22px;font-size:15px}
+#v-boot>.lg{animation:pm 1.6s ease-in-out infinite}
+@keyframes pm{0%,100%{opacity:.55}50%{opacity:1}}
 
 /* 画面の骨組み */
 .shell{display:flex;min-height:100vh}
-#side{width:244px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;padding:22px 12px;display:flex;flex-direction:column;color:#fff;background:linear-gradient(172deg,#0b3a27 0%,#115c3c 55%,#17754e 100%)}
+#side{width:244px;flex:none;position:sticky;top:0;height:100vh;overflow:auto;padding:22px 12px;display:flex;flex-direction:column;color:#fff;background:var(--side)}
 #side::before{content:"";position:absolute;inset:0;background-image:var(--hex);filter:invert(1);opacity:.55;pointer-events:none}
 #side>*{position:relative}
 .brand{display:flex;align-items:center;gap:11px;margin:0 6px 20px}
@@ -111,8 +123,7 @@ label.f{display:block;font-size:12px;font-weight:800;color:var(--sub);margin:10p
 .hgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
 .hgrid>.card{margin-top:0}
 .s12{grid-column:span 12}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s3{grid-column:span 3}
-.hero{position:relative;overflow:hidden;border-radius:24px;padding:24px 26px;color:#fff;background:linear-gradient(125deg,#0b3a27 0%,#136a45 55%,#2a9461 100%);box-shadow:0 10px 30px rgba(23,117,78,.28)}
-body[data-site=open] .hero{background:linear-gradient(125deg,#6b4a00 0%,#a87800 55%,#d79f00 100%);box-shadow:0 10px 30px rgba(168,120,0,.28)}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:24px 26px;color:#fff;background:var(--hero);box-shadow:var(--heroshadow)}
 .hero::before{content:"";position:absolute;inset:0;background-image:var(--hex);filter:invert(1);opacity:.6}
 .hero .wm{position:absolute;right:-26px;top:50%;width:260px;height:276px;transform:translateY(-50%) rotate(-6deg);opacity:.16;filter:brightness(0) invert(1)}
 .hero>*{position:relative}
@@ -129,9 +140,9 @@ body[data-site=open] .hero{background:linear-gradient(125deg,#6b4a00 0%,#a87800 
 .tile .v{font-size:36px;font-weight:900;letter-spacing:-.02em;line-height:1.05}
 .tile .v small{font-size:14px;font-weight:800;margin-left:2px}
 .tile .u{font-size:12px;font-weight:700;opacity:.85;margin-top:6px;min-height:16px}
-.tile.t1{background:var(--g1);color:#fff}
-.tile.t2{background:var(--g2);color:#06241a}
-.tile.t3{background:var(--y);color:#3a2a00}
+.tile.t1{background:var(--c1);color:#fff}
+.tile.t2{background:var(--c2);color:var(--c2ink)}
+.tile.t3{background:var(--c3);color:#3a2a00}
 .tile.t4{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .tile.t4.alert{background:var(--warn-soft);box-shadow:inset 0 0 0 2px var(--warn)}
 .tile .na{color:inherit}
@@ -160,7 +171,7 @@ body[data-site=open] .hero{background:linear-gradient(125deg,#6b4a00 0%,#a87800 
 .pr .pv{font-weight:800;font-size:14px;text-align:right;flex:none}
 .pr:hover .pl{color:var(--acc)}
 .mds{display:flex;flex-wrap:wrap;gap:6px}
-.md{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;border-radius:999px;padding:5px 11px;background:var(--ok-soft);color:var(--ok)}
+.md{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;border-radius:999px;padding:5px 11px;background:var(--acc-soft);color:var(--acc)}
 .md::before{content:"";width:9px;height:10px;background:currentColor;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .md.off{background:var(--warn-soft);color:var(--warn)}
 .sec .e{font-size:12px;line-height:1.55;border-top:1px solid var(--line);padding:9px 0;word-break:break-all}
@@ -171,7 +182,7 @@ body[data-site=open] .hero{background:linear-gradient(125deg,#6b4a00 0%,#a87800 
 .soon li:first-child{border-top:0;padding-top:0}
 .soon li span{color:var(--sub);font-size:12px}
 .pending-box{text-align:center;padding:30px 18px}
-.pending-box .lg{width:84px;height:88px;margin:0 auto 12px;opacity:.9}
+.pending-box .lg{display:block;width:84px;height:89px;margin:0 auto 14px}
 .pending-box h2{font-size:18px;margin-bottom:8px}
 
 @media (max-width:899px){
@@ -202,14 +213,16 @@ body[data-site=open] .hero{background:linear-gradient(125deg,#6b4a00 0%,#a87800 
 </style>
 </head>
 <body data-site="main">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="64 52 384 408"><g stroke-linejoin="round" stroke-linecap="round" stroke-width="12"><polygon fill="#17754e" stroke="#17754e" points="110,146 255,73 402,148 347,178 255,132 163,180"/><polygon fill="#17754e" stroke="#17754e" points="86,170 157,204 157,302 86,338"/><polygon fill="#41ad77" stroke="#41ad77" points="426,170 355,204 355,302 426,338"/><polygon fill="#fbc438" stroke="#fbc438" points="112,356 163,330 256,370 349,330 400,356 256,440"/><polygon fill="#17754e" stroke="#17754e" points="192,206 256,175 322,206 257,238"/><polygon fill="#fcc73f" stroke="#fcc73f" points="186,222 248,254 248,330 186,298"/><polygon fill="#41ad77" stroke="#41ad77" points="267,254 328,222 328,298 267,330"/></g></symbol></svg>
-<div id="v-boot" class="center"><svg class="lg" viewBox="64 52 384 408"><use href="#lg"/></svg><p class="note">読み込んでいます…</p></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="64 52 384 408"><g stroke-linejoin="round" stroke-linecap="round" stroke-width="12"><polygon style="fill:var(--l1);stroke:var(--l1)" points="110,146 255,73 402,148 347,178 255,132 163,180"/><polygon style="fill:var(--l2);stroke:var(--l2)" points="86,170 157,204 157,302 86,338"/><polygon style="fill:var(--l3);stroke:var(--l3)" points="426,170 355,204 355,302 426,338"/><polygon style="fill:var(--l4);stroke:var(--l4)" points="112,356 163,330 256,370 349,330 400,356 256,440"/><polygon style="fill:var(--l5);stroke:var(--l5)" points="192,206 256,175 322,206 257,238"/><polygon style="fill:var(--l6);stroke:var(--l6)" points="186,222 248,254 248,330 186,298"/><polygon style="fill:var(--l7);stroke:var(--l7)" points="267,254 328,222 328,298 267,330"/></g></symbol></svg>
+<div id="v-boot" class="center"><svg class="lg" viewBox="64 52 384 408"><use href="#lg"/></svg><div class="cb"><p class="note">読み込んでいます…</p></div></div>
 <div id="v-login" class="center hide">
   <svg class="lg" viewBox="64 52 384 408"><use href="#lg"/></svg>
-  <h1>学習ProMaster 管理</h1>
-  <p class="note">管理者の Google アカウントでログインしてください。</p>
-  <button id="login" class="btn">Google でログイン</button>
-  <p id="login-msg" class="msg err"></p>
+  <div class="cb">
+    <h1>学習ProMaster 管理</h1>
+    <p class="note" style="margin:0">管理者の Google アカウントでログインしてください。</p>
+    <button id="login" class="btn">Google でログイン</button>
+    <p id="login-msg" class="msg err" style="margin:0"></p>
+  </div>
 </div>
 <div id="v-app" class="shell hide">
   <aside id="side">
@@ -245,6 +258,7 @@ const firebaseConfig = {
 const API = 'https://promaster-admin-api.gakushupromasterkoushiki.workers.dev';
 let SITE = 'main'; try { if (localStorage.getItem('site') === 'open') SITE = 'open'; } catch (e) {}
 let OPEN_READY = false;
+document.body.dataset.site = SITE;
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const $ = id => document.getElementById(id);
@@ -330,7 +344,10 @@ async function refreshBadge() { if (SITE !== 'main') { setBadge(0); return; } tr
 function applySite() {
   document.body.dataset.site = SITE;
   document.querySelectorAll('#seg [data-site]').forEach(b => b.classList.toggle('on', b.dataset.site === SITE));
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = SITE === 'open' ? '#a87800' : '#17754e';
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = SITE === 'open' ? '#2457c9' : '#17754e';
+  const c = SITE === 'open' ? ['#3277ed', '#339cf6', '#f34380', '#fbc22e', '#3477ef', '#fbc330', '#f34482'] : ['#17754e', '#17754e', '#41ad77', '#fbc438', '#17754e', '#fcc73f', '#41ad77'];
+  const P = ['110,146 255,73 402,148 347,178 255,132 163,180', '86,170 157,204 157,302 86,338', '426,170 355,204 355,302 426,338', '112,356 163,330 256,370 349,330 400,356 256,440', '192,206 256,175 322,206 257,238', '186,222 248,254 248,330 186,298', '267,254 328,222 328,298 267,330'];
+  const ic = document.querySelector('link[rel=icon]'); if (ic) ic.href = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='64 52 384 408'><g stroke-linejoin='round' stroke-width='12'>" + P.map((p, i) => `<polygon fill='${c[i]}' stroke='${c[i]}' points='${p}'/>`).join('') + '</g></svg>');
 }
 async function setSite(s) {
   if (s === SITE) return;
