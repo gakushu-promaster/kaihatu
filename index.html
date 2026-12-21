@@ -102,7 +102,7 @@ h2{font-size:16px;margin:0 0 4px}
 .badge.pending,.badge.warn{color:var(--warn);border-color:var(--warn)}
 .badge.approved,.badge.ok{color:var(--ok);border-color:var(--ok)}
 .badge.rejected,.badge.bad{color:var(--bad);border-color:var(--bad)}
-input[type=text],input[type=search],input[type=date],input[type=datetime-local],input[type=number],select,textarea{width:100%;font:inherit;font-size:14px;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=text],input[type=search],input[type=date],input[type=datetime-local],input[type=time],input[type=number],select,textarea{width:100%;font:inherit;font-size:14px;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 textarea{min-height:90px;resize:vertical}
 textarea.code{min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.5}
@@ -119,6 +119,10 @@ label.f{display:block;font-size:12px;font-weight:800;color:var(--sub);margin:10p
 .chk{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;margin:3px 4px 3px 0}
 .chk input{width:auto}
 .kv{font-size:12px;line-height:1.55;word-break:break-all}.kv b{color:var(--sub)}
+.box{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:var(--bg)}
+.box .box{background:var(--card)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+details.box>summary{list-style:revert}
 
 /* ホーム画面 */
 .hgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
@@ -323,7 +327,7 @@ const TABS = [
   { id: 'cls', g: 'ct', l: 'クラス', f: tCls, only: 'main' }, { id: 'sch', g: 'ct', l: '予定', f: tSch, only: 'main' }, { id: 'sea', g: 'ct', l: '期間限定', f: tSea },
   { id: 'sec', g: 'ct', l: 'セクション', f: tSec }, { id: 'ann', g: 'ct', l: 'お知らせ', f: tAnn }, { id: 'trm', g: 'ct', l: '利用規約', f: tTrm },
   { id: 'mod', g: 'ct', l: 'モード', f: tMod }, { id: 'voc', g: 'ct', l: '単語帳', f: tVoc }, { id: 'lnk', g: 'ct', l: 'よく使うサイト', f: tLnk },
-  { id: 'dat', g: 'ct', l: 'データ', f: tDat },
+  { id: 'dat', g: 'ct', l: 'データ直接編集', f: tDat },
   { id: 'use', g: 'st', l: '利用状況', f: tUse }, { id: 'fbk', g: 'st', l: '意見・アンケート', f: tFbk }
 ];
 const siteOk = t => !t.only || t.only === SITE;
@@ -370,7 +374,7 @@ async function openTab(id) {
   $('subnav').innerHTML = sibs.length > 1 ? sibs.map(x => `<button class="sn${x.id === t.id ? ' on' : ''}" data-t="${x.id}">${esc(x.l)}</button>`).join('') : '';
   const on = $('subnav').querySelector('.on'); if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
   window.scrollTo(0, 0);
-  main().onclick = null;
+  main().onclick = null; main().oninput = null; main().onchange = null;
   if (SITE === 'open' && !OPEN_READY) {
     main().innerHTML = `<div class="card pending-box">${LOGO()}<h2>公開用は、まだ準備中です</h2><p class="note">公開用の Firebase と Worker を作って、この開発者サイトにつなぐと、ここで公開用を管理できるようになります。つなぐ手順は、そのときに、1つずつご案内します。いまは、橘用だけが使えます。</p><button class="btn" data-site="main">橘用に戻る</button></div>`;
     return;
@@ -596,37 +600,252 @@ async function tSch() {
 }
 
 /* ---- 期間限定 ---- */
+/* ---- 入力画面の共通部品（コードを書かずに、入力欄で編集するための仕組み） ---- */
+const getP = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
+const setP = (o, p, v) => { const ks = p.split('.'), last = ks.pop(); ks.reduce((a, k) => a[k], o)[last] = v; };
+const inp = (p, v, o = {}) => `<input type="${o.type || 'text'}" data-b="${p}" value="${esc(v == null ? '' : v)}"${o.ph ? ` placeholder="${esc(o.ph)}"` : ''}${o.max ? ` maxlength="${o.max}"` : ''}${o.list ? ` list="${o.list}"` : ''}${o.min != null ? ` min="${o.min}"` : ''}>`;
+const area = (p, v, rows) => `<textarea data-b="${p}" rows="${rows || 3}" style="min-height:0">${esc(v == null ? '' : v)}</textarea>`;
+const wdOf = d => '日月火水木金土'[new Date(d + 'T00:00:00Z').getUTCDay()];
+const mdOf = d => d.slice(5).replace('-', '/') + '（' + wdOf(d) + '）';
+const classChips = (classes, sel, path) => `<div class="chips" style="margin:4px 0"><button type="button" class="chip${sel.length ? '' : ' on'}" data-tg="${path}" data-cid="*">全クラス</button>${classes.map(c => `<button type="button" class="chip${sel.includes(c.id) ? ' on' : ''}" data-tg="${path}" data-cid="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>`;
+/* 入力・チェック・クラス選択・ボタンを、まとめて受け付ける */
+function wireEditor(getSt, render, acts) {
+  main().oninput = e => { const el = e.target; if (el.dataset && el.dataset.b) setP(getSt(), el.dataset.b, el.type === 'checkbox' ? el.checked : el.value); };
+  main().onchange = e => { const el = e.target; if (el.dataset && el.dataset.b && el.type === 'checkbox') { setP(getSt(), el.dataset.b, el.checked); if (el.dataset.re) render(); } };
+  main().onclick = async e => {
+    const tg = e.target.closest('[data-tg]');
+    if (tg) { const arr = getP(getSt(), tg.dataset.tg), id = tg.dataset.cid; if (id === '*') arr.length = 0; else { const k = arr.indexOf(id); if (k >= 0) arr.splice(k, 1); else arr.push(id); } render(); return; }
+    const b = e.target.closest('[data-act]'); if (!b || !acts[b.dataset.act]) return;
+    await acts[b.dataset.act](b, e);
+  };
+}
+const SUBJECT_HINTS = ['国語', '数学', '英語', '理科', '社会', '現代文', '言語文化', '論理国語', '古典探究', '数学Ⅰ', '数学Ⅱ', '数学Ⅲ', '数学A', '数学B', '数学C', '英語コミュニケーション', '論理・表現', '物理基礎', '化学基礎', '生物基礎', '地学基礎', '物理', '化学', '生物', '地学', '歴史総合', '日本史探究', '世界史探究', '地理総合', '地理探究', '公共', '倫理', '政治・経済', '保健体育', '家庭基礎', '情報Ⅰ', '音楽', '美術', '書道', 'その他'];
+const subjList = '<datalist id="subj-list">' + SUBJECT_HINTS.map(s => `<option value="${esc(s)}"></option>`).join('') + '</datalist>';
+
+/* ---- 期間限定（試験範囲・長期休暇課題） ---- */
 async function tSea() {
   let o = await kvGet('protected', 'seasonal', {}); if (!o || typeof o !== 'object' || Array.isArray(o)) o = {};
-  const keys = ['exams', 'summerTasks'];
-  main().innerHTML = card('期間限定（試験範囲・長期休暇課題）', `<p class="note">試験範囲と、長期休暇課題の中身は、JSON で入れます。形が分からないときは、いったん「データ」の項目 seasonal を開いて、今の内容をお手本にしてください。</p>
-    <label class="f">長期休暇課題の名称（空欄なら、標準の名称）</label><input id="st" type="text" maxlength="30" value="${esc(o.summerTaskTitle || '')}">
-    <label class="f">試験範囲のタイトル</label><input id="et" type="text" maxlength="30" value="${esc(o.examRangeTitle || '')}">
-    <div style="margin-top:8px"><label class="chk"><input type="checkbox" id="ee" ${o.examRangeEnabled !== false ? 'checked' : ''}>試験範囲を表示する</label><label class="chk"><input type="checkbox" id="se" ${o.summerTaskEnabled !== false ? 'checked' : ''}>長期休暇課題を表示する</label></div>
-    <label class="f">試験範囲（exams、JSON の配列）</label><textarea id="ex" class="code" style="min-height:140px" spellcheck="false">${esc(JSON.stringify(o.exams || [], null, 2))}</textarea>
-    <label class="f">長期休暇課題（summerTasks、JSON の配列）</label><textarea id="su" class="code" style="min-height:140px" spellcheck="false">${esc(JSON.stringify(o.summerTasks || [], null, 2))}</textarea>
-    <div class="flex" style="margin-top:12px"><button class="btn" id="save">保存する</button></div><p class="msg"></p>`);
-  q('#save').onclick = async () => {
-    let ex, su; try { ex = JSON.parse(q('#ex').value || '[]'); su = JSON.parse(q('#su').value || '[]'); if (!Array.isArray(ex) || !Array.isArray(su)) throw 0; } catch (e) { say(msgEl(), 'JSON（配列）として正しくありません。保存していません。'); return; }
-    const n = Object.assign({}, o, { exams: ex, summerTasks: su, summerTaskTitle: q('#st').value.trim(), examRangeTitle: q('#et').value.trim(), examRangeEnabled: q('#ee').checked, summerTaskEnabled: q('#se').checked });
-    try { await kvPut('protected', 'seasonal', n); o = n; say(msgEl(), '保存しました。', true); } catch (e) { say(msgEl(), '保存できませんでした。'); }
+  let classes = await kvGet('protected', 'classes', []); if (!Array.isArray(classes)) classes = [];
+  if (!Array.isArray(o.exams)) o.exams = []; if (!Array.isArray(o.summerTasks)) o.summerTasks = [];
+  const persist = async () => { await kvPut('protected', 'seasonal', o); };
+  const alive = () => curTab === 'sea';
+
+  /* 一覧 */
+  const home = () => {
+    const ex = o.exams, tasks = o.summerTasks;
+    main().innerHTML =
+      card('表示の設定', `<label class="f" style="margin-top:0">試験範囲のタイトル（空欄なら、標準のタイトル）</label><input id="et" type="text" maxlength="30" value="${esc(o.examRangeTitle || '')}">
+        <label class="f">長期休暇課題の名称（例：冬休みの課題一覧。空欄なら、標準の名称）</label><input id="st" type="text" maxlength="30" value="${esc(o.summerTaskTitle || '')}">
+        <div style="margin-top:8px"><label class="chk"><input type="checkbox" id="ee" ${o.examRangeEnabled !== false ? 'checked' : ''}>試験範囲を表示する</label><label class="chk"><input type="checkbox" id="se" ${o.summerTaskEnabled !== false ? 'checked' : ''}>長期休暇課題を表示する</label></div>
+        <div class="flex" style="margin-top:10px"><button class="btn" data-act="saveCfg">設定を保存</button></div><p class="msg" id="m1"></p>`) +
+      card('試験範囲（テスト）', (ex.length ? ex.map(e => { const dates = new Set([...(e.dates || []), ...(e.sessions || []).map(x => x.date).filter(Boolean)]); return `<div class="row"><div class="main"><div class="t">${esc(e.name || '（名前なし）')}</div><div class="s">期日 ${dates.size}日　教科 ${(e.sessions || []).length}件</div></div><div class="acts"><button class="btn sub sm" data-act="editEx" data-id="${esc(e.id)}">編集</button></div></div>`; }).join('') : '<p class="note">まだありません。</p>') + '<div class="flex" style="margin-top:10px"><button class="btn sub" data-act="newEx">＋ テストを追加</button></div>') +
+      card('長期休暇課題', `<p class="note">${tasks.length ? esc(o.summerTaskTitle || '長期休暇課題') + '：課題 ' + tasks.length + '件（教科 ' + new Set(tasks.map(t => t.subject).filter(Boolean)).size + '）' : 'まだありません。'}</p><div class="flex"><button class="btn sub" data-act="editSu">${tasks.length ? '課題を編集' : '＋ 課題を設定'}</button></div>`);
+    main().oninput = null; main().onchange = null;
+    main().onclick = async e => {
+      const b = e.target.closest('[data-act]'); if (!b || !alive()) return;
+      if (b.dataset.act === 'saveCfg') {
+        const n = Object.assign({}, o, { summerTaskTitle: q('#st').value.trim(), examRangeTitle: q('#et').value.trim(), examRangeEnabled: q('#ee').checked, summerTaskEnabled: q('#se').checked });
+        const prevO = o; o = n; try { await persist(); say(q('#m1'), '保存しました。', true); } catch (er) { o = prevO; say(q('#m1'), '保存できませんでした。'); }
+      } else if (b.dataset.act === 'newEx') editExam(null);
+      else if (b.dataset.act === 'editEx') editExam(b.dataset.id);
+      else if (b.dataset.act === 'editSu') editSummer();
+    };
   };
+
+  /* テストの編集 */
+  const blankEntry = () => ({ subject: '', range: '', classIds: [] });
+  const examFrom = e => {
+    const st = { name: e ? e.name || '' : '', classIds: e && Array.isArray(e.classIds) ? e.classIds.slice() : [], days: [], extra: [], orig: e || null };
+    if (!e) return st;
+    const ses = e.sessions || [];
+    const dates = Array.from(new Set([...(e.dates || []), ...ses.map(x => x.date).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d || ''))])).sort();
+    dates.forEach(d => st.days.push({ date: d, rows: [] }));
+    const dayOf = d => st.days.find(x => x.date === d);
+    const rowOf = (day, n) => { let r = day.rows.find(x => x.n === n); if (!r) { r = { n, start: '', end: '', selfStudy: false, entries: [] }; day.rows.push(r); } return r; };
+    (e.timetables || []).forEach(tt => { const day = dayOf(tt.date); if (!day) return; (tt.periods || []).forEach(p => { const r = rowOf(day, Number(p.n)); if (!r.start && !r.end) { r.start = p.start || ''; r.end = p.end || ''; } if (p.selfStudy) r.selfStudy = true; }); });
+    if (!(e.timetables || []).length && (e.periods || []).length) st.days.forEach(day => e.periods.forEach(p => { const r = rowOf(day, Number(p.n)); r.start = p.start || ''; r.end = p.end || ''; }));
+    ses.forEach(x => { const n = Number(x.period), day = dayOf(x.date); if (!x.date || !n || !day) { st.extra.push(x); return; } const r = rowOf(day, n); if (!r.start && !r.end) { const [a, b] = String(x.time || '').split(/[〜~]/); r.start = (a || '').trim(); r.end = (b || '').trim(); } r.entries.push({ subject: x.subject || '', range: x.range || '', classIds: Array.isArray(x.classIds) ? x.classIds.slice() : [], id: x.id }); });
+    st.days.forEach(day => { day.rows.sort((a, b) => a.n - b.n); day.rows.forEach(r => { const out = []; r.entries.forEach(en => { const m = en.classIds.length ? out.find(z => z.classIds.length && z.subject === en.subject && z.range === en.range) : null; if (m) en.classIds.forEach(c => { if (!m.classIds.includes(c)) m.classIds.push(c); }); else out.push(en); }); r.entries = r.selfStudy ? [] : (out.length ? out : [blankEntry()]); }); });
+    return st;
+  };
+  const examBuild = st => {
+    const base = Date.now(); let k = 0; const sessions = [], timetables = [];
+    if (!st.name.trim()) return { err: 'テスト名を入れてください。' };
+    if (!st.days.length) return { err: '日程を、1日以上追加してください。' };
+    const days = st.days.slice().sort((a, b) => a.date.localeCompare(b.date));
+    for (const day of days) {
+      const d = day.date, seen = new Set();
+      for (const r of day.rows) {
+        const n = Math.floor(Number(r.n)); if (!(n >= 1)) return { err: mdOf(d) + '：校時の番号（1以上）を入れてください。' };
+        if (seen.has(n)) return { err: mdOf(d) + '：同じ校時が2つあります。' }; seen.add(n); r.n = n;
+        if (r.start && r.end && r.end <= r.start) return { err: mdOf(d) + '：終わりの時刻は、始まりより後にしてください。' };
+      }
+      const rows = day.rows.slice().sort((a, b) => a.n - b.n);
+      if (rows.length) timetables.push({ date: d, classId: '', periods: rows.map(r => r.selfStudy ? { n: r.n, start: r.start, end: r.end, selfStudy: true } : { n: r.n, start: r.start, end: r.end }) });
+      rows.forEach(r => { if (!r.selfStudy) r.entries.forEach(en => { if (!String(en.subject || '').trim()) return; const s = { id: en.id || (base + (k++)), date: d, period: r.n, time: (r.start && r.end) ? `${r.start}〜${r.end}` : '', subject: en.subject.trim(), range: String(en.range || '').trim() }; if (en.classIds.length) s.classIds = en.classIds.slice(); sessions.push(s); }); });
+    }
+    const entry = Object.assign({}, st.orig || {}, { id: st.orig ? st.orig.id : base, name: st.name.trim(), classIds: st.classIds.slice(), dates: days.map(x => x.date), timetables, sessions: sessions.concat(st.extra || []) });
+    delete entry.periods;
+    return { entry };
+  };
+  const editExam = id => {
+    const orig = id != null ? o.exams.find(e => String(e.id) === String(id)) : null;
+    const st = examFrom(orig);
+    const entH = (en, di, ri, ei) => `<div class="box" style="background:var(--bg)"><label class="f" style="margin-top:0">教科</label>${inp(`days.${di}.rows.${ri}.entries.${ei}.subject`, en.subject, { list: 'subj-list', max: 30, ph: '例：数学Ⅰ' })}<label class="f">テスト範囲</label>${area(`days.${di}.rows.${ri}.entries.${ei}.range`, en.range, 2)}<label class="f">受けるクラス</label>${classChips(classes, en.classIds, `days.${di}.rows.${ri}.entries.${ei}.classIds`)}<button class="btn bad sm" data-act="delEnt" data-di="${di}" data-ri="${ri}" data-ei="${ei}">この教科を削除</button></div>`;
+    const rowH = (r, di, ri) => `<div class="box"><div class="fgrid"><div><label class="f" style="margin-top:0">校時</label>${inp(`days.${di}.rows.${ri}.n`, r.n, { type: 'number', min: 1 })}</div><div><label class="f" style="margin-top:0">開始</label>${inp(`days.${di}.rows.${ri}.start`, r.start, { type: 'time' })}</div><div><label class="f" style="margin-top:0">終了</label>${inp(`days.${di}.rows.${ri}.end`, r.end, { type: 'time' })}</div></div>
+      <div class="flex" style="margin-top:8px;justify-content:space-between;flex-wrap:wrap"><label class="chk" style="margin:0"><input type="checkbox" data-b="days.${di}.rows.${ri}.selfStudy" data-re="1" ${r.selfStudy ? 'checked' : ''}>自習（教科なし）</label><button class="btn bad sm" data-act="delRow" data-di="${di}" data-ri="${ri}">この校時を削除</button></div>
+      ${r.selfStudy ? '' : r.entries.map((en, ei) => entH(en, di, ri, ei)).join('') + `<button class="btn sub sm" style="margin-top:8px" data-act="addEnt" data-di="${di}" data-ri="${ri}">＋ 教科を追加（クラスごとに範囲が違うとき）</button>`}</div>`;
+    const dayH = (day, di) => `<div class="card"><div class="flex" style="justify-content:space-between"><h2>${esc(mdOf(day.date))}</h2><button class="btn bad sm" data-act="delDay" data-di="${di}">この日を削除</button></div>${day.rows.map((r, ri) => rowH(r, di, ri)).join('')}<button class="btn sub sm" style="margin-top:10px" data-act="addRow" data-di="${di}">＋ 校時を追加</button></div>`;
+    const render = () => {
+      q('#ed').innerHTML = `<div class="box"><label class="f" style="margin-top:0">テスト名（例：期末テスト）</label>${inp('name', st.name, { max: 40 })}<label class="f">対象クラス（選ばなければ、全クラス）</label>${classChips(classes, st.classIds, 'classIds')}</div>
+        <div class="box"><label class="f" style="margin-top:0">日程を追加</label><div class="flex"><input type="date" id="nd"><button class="btn sub sm" data-act="addDay" style="flex:none">追加</button></div><p class="note" style="margin-bottom:0">前の日があれば、その日の校時と時刻を、そのままコピーします。</p></div>`
+        + st.days.map((d, i) => dayH(d, i)).join('')
+        + `<div class="flex" style="margin-top:12px;flex-wrap:wrap"><button class="btn" data-act="save">保存する</button><button class="btn sub" data-act="back">もどる</button>${orig ? '<button class="btn bad" data-act="del" style="margin-left:auto">このテストを削除</button>' : ''}</div><p class="msg"></p>`;
+    };
+    main().innerHTML = card(orig ? 'テストを編集' : 'テストを追加', '<div id="ed"></div>') + subjList;
+    render();
+    wireEditor(() => st, render, {
+      addDay: () => {
+        const d = q('#nd').value; if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { say(msgEl(), '日付を選んでください。'); return; }
+        if (st.days.some(x => x.date === d)) { say(msgEl(), 'その日は、もう追加されています。'); return; }
+        const prev = st.days.filter(x => x.date < d).sort((a, b) => b.date.localeCompare(a.date))[0] || st.days[st.days.length - 1];
+        const rows = prev ? prev.rows.map(r => ({ n: r.n, start: r.start, end: r.end, selfStudy: r.selfStudy, entries: r.selfStudy ? [] : [blankEntry()] })) : [];
+        st.days.push({ date: d, rows }); st.days.sort((a, b) => a.date.localeCompare(b.date)); render();
+      },
+      delDay: b => { const day = st.days[+b.dataset.di]; if (day.rows.some(r => r.entries.some(en => en.subject || en.range)) && !confirm(mdOf(day.date) + ' の内容を、すべて削除します。よろしいですか？')) return; st.days.splice(+b.dataset.di, 1); render(); },
+      addRow: b => { const day = st.days[+b.dataset.di]; const n = day.rows.reduce((m, r) => Math.max(m, Number(r.n) || 0), 0) + 1; day.rows.push({ n, start: '', end: '', selfStudy: false, entries: [blankEntry()] }); render(); },
+      delRow: b => { st.days[+b.dataset.di].rows.splice(+b.dataset.ri, 1); render(); },
+      addEnt: b => { st.days[+b.dataset.di].rows[+b.dataset.ri].entries.push(blankEntry()); render(); },
+      delEnt: b => { const r = st.days[+b.dataset.di].rows[+b.dataset.ri]; r.entries.splice(+b.dataset.ei, 1); if (!r.entries.length) r.entries.push(blankEntry()); render(); },
+      back: () => { if (confirm('保存していない入力は、消えます。もどりますか？')) home(); },
+      save: async () => {
+        const r = examBuild(st); if (r.err) { say(msgEl(), r.err); return; }
+        const prevExams = o.exams.slice();
+        if (orig) o.exams[o.exams.indexOf(orig)] = r.entry; else o.exams.push(r.entry);
+        try { await persist(); if (alive()) home(); } catch (er) { o.exams = prevExams; say(msgEl(), '保存できませんでした。'); }
+      },
+      del: async () => {
+        if (!confirm('このテストを削除します。よろしいですか？')) return;
+        const prevExams = o.exams.slice(); o.exams = o.exams.filter(e => e !== orig);
+        try { await persist(); if (alive()) home(); } catch (er) { o.exams = prevExams; say(msgEl(), '削除できませんでした。'); }
+      }
+    });
+  };
+
+  /* 長期休暇課題の編集 */
+  const editSummer = () => {
+    const DEF = ['国語', '数学', '英語', '理科', '社会', 'その他'];
+    const st = { name: o.summerTaskTitle || '', pool: DEF.slice(), subjects: [], rows: [], bulk: '', newSub: '' };
+    o.summerTasks.forEach(t => { const subject = String(t.subject || '').trim() || 'その他'; if (!st.pool.includes(subject)) st.pool.push(subject); if (!st.subjects.includes(subject)) st.subjects.push(subject); st.rows.push({ orig: t, subject, title: t.title || '', content: t.content || '', dueDate: /^\d{4}-\d{2}-\d{2}$/.test(t.dueDate || '') ? t.dueDate : '', classIds: Array.isArray(t.classIds) ? t.classIds.slice() : [], unverified: !!t.unverified }); });
+    const sortSubs = () => { st.subjects.sort((a, b) => st.pool.indexOf(a) - st.pool.indexOf(b)); };
+    sortSubs();
+    const blank = subject => ({ orig: null, subject, title: '', content: '', dueDate: '', classIds: [], unverified: false });
+    const filled = r => String(r.title || '').trim() || String(r.content || '').trim();
+    const rowH = (r, i) => `<div class="box"><label class="f" style="margin-top:0">課題名</label>${inp(`rows.${i}.title`, r.title, { max: 60, ph: '例：ワーク P.10〜30' })}<label class="f">範囲・内容</label>${area(`rows.${i}.content`, r.content, 2)}<div class="grid2"><div><label class="f">提出期限</label>${inp(`rows.${i}.dueDate`, r.dueDate, { type: 'date' })}</div></div><label class="f">対象クラス</label>${classChips(classes, r.classIds, `rows.${i}.classIds`)}<button class="btn bad sm" data-act="delRow" data-i="${i}">この課題を削除</button></div>`;
+    const render = () => {
+      q('#ed').innerHTML = `<div class="box"><label class="f" style="margin-top:0">長期休暇課題の名称（例：冬休みの課題一覧）</label>${inp('name', st.name, { max: 30 })}</div>
+        <div class="box"><label class="f" style="margin-top:0">教科を選ぶ</label><div class="chips">${st.pool.map((s, j) => `<button type="button" class="chip${st.subjects.includes(s) ? ' on' : ''}" data-act="togSub" data-j="${j}">${esc(s)}</button>`).join('')}</div><div class="flex"><input type="text" data-b="newSub" value="${esc(st.newSub)}" maxlength="20" placeholder="ほかの教科を追加（例：情報）"><button class="btn sub sm" data-act="addSub" style="flex:none">追加</button></div></div>
+        ${st.subjects.length ? `<div class="box"><label class="f" style="margin-top:0">期限をまとめて入れる</label><div class="flex">${inp('bulk', st.bulk, { type: 'date' })}<button class="btn sub sm" data-act="fillDue" style="flex:none">期限が空の課題に入れる</button></div></div>` : '<p class="note">教科を選ぶと、課題の入力欄が出ます。</p>'}
+        ${st.subjects.map(s => `<div class="card"><h2>${esc(s)}</h2>${st.rows.map((r, i) => r.subject === s ? rowH(r, i) : '').join('')}<button class="btn sub sm" style="margin-top:10px" data-act="addRow" data-s="${esc(s)}">＋ ${esc(s)}の課題を追加</button></div>`).join('')}
+        <div class="flex" style="margin-top:12px"><button class="btn" data-act="save">保存する</button><button class="btn sub" data-act="back">もどる</button></div><p class="msg"></p>`;
+    };
+    main().innerHTML = card('長期休暇課題を編集', '<div id="ed"></div>');
+    render();
+    wireEditor(() => st, render, {
+      togSub: b => { const s = st.pool[+b.dataset.j]; if (st.subjects.includes(s)) { const mine = st.rows.filter(r => r.subject === s && filled(r)).length; if (mine && !confirm(`「${s}」を外すと、入力済みの課題${mine}件も削除されます。よろしいですか？`)) return; st.rows = st.rows.filter(r => r.subject !== s); st.subjects = st.subjects.filter(x => x !== s); } else { st.subjects.push(s); sortSubs(); st.rows.push(blank(s)); } render(); },
+      addSub: () => { const s = String(st.newSub || '').trim(); if (!s) return; if (!st.pool.includes(s)) st.pool.push(s); if (!st.subjects.includes(s)) { st.subjects.push(s); sortSubs(); st.rows.push(blank(s)); } st.newSub = ''; render(); },
+      addRow: b => { st.rows.push(blank(b.dataset.s)); render(); },
+      delRow: b => { st.rows.splice(+b.dataset.i, 1); render(); },
+      fillDue: () => { if (!st.bulk) { say(msgEl(), '先に、日付を選んでください。'); return; } st.rows.forEach(r => { if (!r.dueDate) r.dueDate = st.bulk; }); render(); },
+      back: () => { if (confirm('保存していない入力は、消えます。もどりますか？')) home(); },
+      save: async () => {
+        const items = st.rows.filter(filled);
+        if (!items.length && o.summerTasks.length && !confirm('課題が1件もありません。登録済みの課題が、すべて削除されます。よろしいですか？')) return;
+        const now = new Date().toISOString(), used = new Set(items.filter(r => r.orig && r.orig.id != null).map(r => String(r.orig.id))); let seq = 0;
+        const nextId = () => { let id; do { id = Date.now() + (seq++); } while (used.has(String(id))); used.add(String(id)); return id; };
+        const out = items.map(r => { const ob = r.orig || null; const entry = Object.assign({}, ob || {}, { id: (ob && ob.id != null) ? ob.id : nextId(), subject: r.subject, title: String(r.title || '').trim(), content: String(r.content || '').trim(), dueDate: r.dueDate || '', classIds: (r.classIds || []).filter(id => classes.some(c => c.id === id) || (ob && Array.isArray(ob.classIds) && ob.classIds.includes(id))), createdAt: (ob && ob.createdAt) || now, updatedAt: now }); if (r.unverified) entry.unverified = true; else delete entry.unverified; return entry; });
+        const prev = { t: o.summerTasks, n: o.summerTaskTitle };
+        o.summerTasks = out; o.summerTaskTitle = String(st.name || '').trim();
+        try { await persist(); if (alive()) home(); } catch (er) { o.summerTasks = prev.t; o.summerTaskTitle = prev.n; say(msgEl(), '保存できませんでした。'); }
+      }
+    });
+  };
+
+  home();
 }
 
-/* ---- セクション（英語・論理表現） ---- */
+/* ---- セクション（英語・論理表現）：入力欄で編集 ---- */
+const SEC_KINDS = {
+  extra: {
+    name: '英語', top: [['lessonLabel', '授業のラベル（例：Lesson 3）', 'i', 'en'], ['sectionLabel', 'セクションのラベル（例：Part 1）', 'i', 'en']],
+    data: [['lessonTitle', 'レッスンのタイトル', 'i'], ['transcription', '本文', 'a', 8]],
+    lists: [
+      { key: 'transcriptionAnalysis', label: '英文ごとの解説', item: [['english', '英文', 'a', 2], ['japanese', '日本語の要約', 'a', 2], ['grammarExplanation', '文法・構文の解説', 'a', 3], ['sentenceStructure', '文の構造', 'a', 2], ['keyExpressions', '重要表現・イディオム', 'a', 2]] },
+      { key: 'putIntoJapaneseAnswers', label: '和訳', item: [['num', '番号', 'i'], ['english', '英文', 'a', 2], ['japanese', '日本語訳', 'a', 2], ['translationPoint', '訳出のポイント', 'a', 2], ['commonMistake', '間違えやすいポイント', 'a', 2]] },
+      { key: 'vocabulary', label: '重要語彙', item: [['word', '語', 'i'], ['meaning', '意味', 'a', 2], ['usage', '用例', 'a', 2], ['synonymsAntonyms', '同義語・反意語', 'i'], ['derivatives', '派生語', 'i'], ['pronunciation', '発音・アクセント', 'i'], ['examFrequency', '入試での頻出度', 'i']] },
+      { key: 'questions', label: '設問', item: [['question', '設問', 'a', 2], ['questionJapanese', '設問の日本語訳', 'a', 2], ['answer', '模範解答', 'a', 2], ['answerJapanese', '解答の日本語訳', 'a', 2], ['explanation', '解説', 'a', 3], ['similarQuestion', '類題', 'a', 2]] }
+    ]
+  },
+  ronri: {
+    name: '論理表現', top: [['title', 'タイトル', 'i', 'en'], ['lessonLabel', '授業のラベル（任意）', 'i']],
+    data: [],
+    lists: [{ key: 'problems', root: true, label: '問題', item: [['problemNumber', '問題番号', 'i'], ['reproducedWithAnswer', '問題と正解（正解を **正解** のように、** で囲みます）', 'a', 3], ['fullSentenceJapanese', '完成した英文の日本語訳', 'a', 2], ['explanation', '解説', 'a', 3], ['grammarPoint', '文法のポイント', 'a', 2]] }]
+  }
+};
 async function tSec() {
   let { items } = await api('/site/sections');
-  main().innerHTML = card('セクション（英語・論理表現）', `<p class="note">1つのセクションは、JSON のデータです。「新しいセクション」で、枠を作り、JSON を貼って保存します。</p><div id="sl"></div><button class="btn sub" id="add" style="margin-top:10px">＋ 新しいセクション</button><div id="sf"></div><p class="msg"></p>`);
-  const draw = () => { q('#sl').innerHTML = items.length ? items.map(x => { let t = x.id; try { const d = JSON.parse(x.json); t = d.title || d.name || d.id || x.id; } catch (e) {} return `<div class="row" data-id="${esc(x.id)}"><div class="main"><div class="t">${esc(t)}<span class="badge">${x.kind === 'ronri' ? '論理表現' : '英語'}</span></div><div class="s">順番 ${x.order}　${esc(x.id)}</div></div><div class="acts"><button class="btn sub sm" data-a="edit">編集</button><button class="btn bad sm" data-a="del">削除</button></div></div>`; }).join('') : '<p class="note">まだありません。</p>'; };
-  const form = x => {
-    q('#sf').innerHTML = `<div class="card"><h2>${x ? 'セクションを編集' : '新しいセクション'}</h2><label class="f">ID（英数字と - _ 。あとから変えられません）</label><input id="f-id" type="text" value="${esc(x ? x.id : 's' + Date.now())}" ${x ? 'disabled' : ''}><div class="grid2"><div><label class="f">種類</label><select id="f-kind"><option value="extra" ${x && x.kind === 'extra' || !x ? 'selected' : ''}>英語</option><option value="ronri" ${x && x.kind === 'ronri' ? 'selected' : ''}>論理表現</option></select></div><div><label class="f">順番（小さいほど先）</label><input id="f-order" type="number" value="${x ? x.order : items.length + 1}"></div></div><label class="f">中身（JSON）</label><textarea id="f-json" class="code" spellcheck="false">${esc(x ? (() => { try { return JSON.stringify(JSON.parse(x.json), null, 2); } catch (e) { return x.json; } })() : '')}</textarea><div class="flex" style="margin-top:10px"><button class="btn" id="f-ok">保存する</button><button class="btn sub" id="f-cancel">やめる</button></div></div>`;
-    q('#f-cancel').onclick = () => { q('#sf').innerHTML = ''; };
-    q('#f-ok').onclick = async () => { const id = q('#f-id').value.trim(); let js; try { js = JSON.stringify(JSON.parse(q('#f-json').value)); } catch (e) { say(msgEl(), 'JSON として正しくありません。'); return; } if (!/^[A-Za-z0-9_-]{1,40}$/.test(id)) { say(msgEl(), 'IDは、英数字と - _ だけにしてください。'); return; } try { await api('/site/sections/' + encodeURIComponent(id), { method: 'PUT', body: { json: js, kind: q('#f-kind').value, order: +q('#f-order').value || 0 } }); items = (await api('/site/sections')).items; draw(); q('#sf').innerHTML = ''; say(msgEl(), '保存しました。', true); } catch (e) { say(msgEl(), '保存できませんでした。'); } };
+  const alive = () => curTab === 'sec';
+  const titleOf = x => { try { const d = JSON.parse(x.json); return d.name || d.title || d.id || x.id; } catch (e) { return x.id; } };
+  const home = () => {
+    items.sort((a, b) => (a.order - b.order) || String(a.id).localeCompare(b.id));
+    main().innerHTML = card('セクション（英語・論理表現）', `<p class="note">「編集」を押すと、入力欄が開きます。内容は、すべて入力欄で直せます。</p><div id="sl">${items.length ? items.map(x => `<div class="row" data-id="${esc(x.id)}"><div class="main"><div class="t">${esc(titleOf(x))}<span class="badge">${x.kind === 'ronri' ? '論理表現' : '英語'}</span></div><div class="s">順番 ${esc(x.order)}　${esc(x.id)}</div></div><div class="acts"><button class="btn sub sm" data-act="edit">編集</button><button class="btn bad sm" data-act="del">削除</button></div></div>`).join('') : '<p class="note">まだありません。</p>'}</div>
+      <div class="flex" style="margin-top:12px;flex-wrap:wrap"><button class="btn sub" data-act="new" data-kind="extra">＋ 英語のセクション</button><button class="btn sub" data-act="new" data-kind="ronri">＋ 論理表現のセクション</button></div><p class="msg"></p>`);
+    main().oninput = null; main().onchange = null;
+    main().onclick = async e => {
+      const b = e.target.closest('[data-act]'); if (!b || !alive()) return;
+      if (b.dataset.act === 'new') { edit(null, b.dataset.kind); return; }
+      const id = b.closest('.row').dataset.id, x = items.find(v => v.id === id);
+      if (b.dataset.act === 'edit') edit(x, x.kind === 'ronri' ? 'ronri' : 'extra');
+      else if (confirm('このセクションを削除します。よろしいですか？')) { try { await api('/site/sections/' + encodeURIComponent(id), { method: 'DELETE' }); items = items.filter(v => v.id !== id); home(); say(msgEl(), '削除しました。', true); } catch (er) { say(msgEl(), '削除できませんでした。'); } }
+    };
   };
-  draw();
-  q('#add').onclick = () => form(null);
-  q('#sl').onclick = async e => { const b = e.target.closest('[data-a]'); if (!b) return; const id = b.closest('.row').dataset.id, x = items.find(v => v.id === id); if (b.dataset.a === 'edit') form(x); else if (confirm('このセクションを削除しますか？')) { try { await api('/site/sections/' + encodeURIComponent(id), { method: 'DELETE' }); items = items.filter(v => v.id !== id); draw(); say(msgEl(), '削除しました。', true); } catch (er) { say(msgEl(), '削除できませんでした。'); } } };
+  const edit = (x, kind) => {
+    const K = SEC_KINDS[kind];
+    let en = {}; if (x) { try { en = JSON.parse(x.json); } catch (er) { en = {}; } if (!en || typeof en !== 'object') en = {}; }
+    const isNew = !x, sid = x ? x.id : 'sec-' + Date.now().toString(36);
+    if (kind === 'extra') { if (!en.data || typeof en.data !== 'object') en.data = {}; K.lists.forEach(L => { if (!Array.isArray(en.data[L.key])) en.data[L.key] = []; }); }
+    else K.lists.forEach(L => { if (!Array.isArray(en[L.key])) en[L.key] = []; });
+    const st = { en, order: x ? x.order : items.length + 1 };
+    const base = L => (L.root || kind === 'ronri') ? 'en.' + L.key : 'en.data.' + L.key;
+    const fld = (path, f, v) => `<label class="f">${esc(f[1])}</label>${f[2] === 'a' ? area(path, v, f[3] || 3) : inp(path, v)}`;
+    const render = () => {
+      q('#ed').innerHTML = `<div class="box"><div class="grid2"><div><label class="f" style="margin-top:0">種類</label><input type="text" value="${esc(K.name)}" disabled></div><div><label class="f" style="margin-top:0">順番（小さいほど先）</label>${inp('order', st.order, { type: 'number' })}</div></div>
+        ${K.top.map(f => fld('en.' + f[0], f, st.en[f[0]])).join('')}${K.data.map(f => fld('en.data.' + f[0], f, (st.en.data || {})[f[0]])).join('')}</div>`
+        + K.lists.map(L => { const arr = getP(st, base(L)); return `<details class="box" ${arr.length ? '' : ''}><summary style="font-weight:800;cursor:pointer">${esc(L.label)}（${arr.length}件）</summary>${arr.map((it, i) => `<div class="box" style="background:var(--card)"><div class="flex" style="justify-content:space-between"><b>${esc(L.label)} ${i + 1}</b><button class="btn bad sm" data-act="delItem" data-l="${esc(L.key)}" data-i="${i}">削除</button></div>${L.item.map(f => fld(`${base(L)}.${i}.${f[0]}`, f, it[f[0]])).join('')}</div>`).join('')}<button class="btn sub sm" style="margin-top:8px" data-act="addItem" data-l="${esc(L.key)}">＋ ${esc(L.label)}を追加</button></details>`; }).join('')
+        + `<div class="flex" style="margin-top:12px;flex-wrap:wrap"><button class="btn" data-act="save">保存する</button><button class="btn sub" data-act="back">もどる</button></div><p class="msg"></p>`;
+    };
+    main().innerHTML = card((isNew ? '新しい' : '') + K.name + 'のセクション' + (isNew ? '' : 'を編集'), '<div id="ed"></div>');
+    render();
+    const keepOpen = () => { const open = [...document.querySelectorAll('#ed details')].map(d => d.open); return () => document.querySelectorAll('#ed details').forEach((d, i) => { d.open = !!open[i]; }); };
+    const rr = () => { const re = keepOpen(); render(); re(); };
+    wireEditor(() => st, rr, {
+      addItem: b => { const L = K.lists.find(v => v.key === b.dataset.l), re = keepOpen(); getP(st, base(L)).push(Object.fromEntries(L.item.map(f => [f[0], '']))); render(); re(); const ds = document.querySelectorAll('#ed details'); const idx = K.lists.indexOf(L); if (ds[idx]) ds[idx].open = true; },
+      delItem: b => { const L = K.lists.find(v => v.key === b.dataset.l); if (!confirm('この1件を削除します。よろしいですか？')) return; getP(st, base(L)).splice(+b.dataset.i, 1); rr(); },
+      back: () => { if (confirm('保存していない入力は、消えます。もどりますか？')) home(); },
+      save: async () => {
+        const e2 = JSON.parse(JSON.stringify(st.en)); e2.id = sid;
+        if (kind === 'extra') { if (!String(e2.lessonLabel || '').trim() || !String(e2.sectionLabel || '').trim()) { say(msgEl(), '授業のラベルと、セクションのラベルは、必ず入れてください。'); return; } e2.lessonLabel = e2.lessonLabel.trim(); e2.sectionLabel = e2.sectionLabel.trim(); e2.name = `${e2.lessonLabel}  ${(e2.data && e2.data.lessonTitle) || ''}  ${e2.sectionLabel}`; }
+        else { if (!String(e2.title || '').trim()) { say(msgEl(), 'タイトルは、必ず入れてください。'); return; } e2.title = e2.title.trim(); e2.lessonLabel = String(e2.lessonLabel || '').trim(); }
+        const js = JSON.stringify(e2), order = Math.floor(Number(st.order)) || 0;
+        try { await api('/site/sections/' + encodeURIComponent(sid), { method: 'PUT', body: { json: js, kind, order } }); items = (await api('/site/sections')).items; if (alive()) { home(); say(msgEl(), '保存しました。', true); } } catch (er) { say(msgEl(), '保存できませんでした。'); }
+      }
+    });
+  };
+  home();
 }
+
+
+/* ---- セクション（英語・論理表現） ---- */
 
 /* ---- お知らせ ---- */
 async function tAnn() {
