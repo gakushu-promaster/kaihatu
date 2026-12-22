@@ -197,7 +197,12 @@ details.box>summary{list-style:revert}
  #top .mk{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#fff;box-shadow:var(--shadow);flex:none}
  #top .mk .lg{width:26px;height:28px}
  #top .ttl{display:flex;align-items:center;gap:10px;min-width:0}
- #title{font-size:20px}
+ #title{font-size:18px;overflow:hidden;text-overflow:ellipsis}
+ #top .ttl{flex:1}
+ #crumb{display:none}
+ .btn.lo.only-m{padding:6px 9px;font-size:12px}
+ .tools{gap:6px}
+ .seg button{padding:5px 10px}
  #subnav{padding:0 16px 10px}
  main{padding:6px 16px calc(100px + env(safe-area-inset-bottom))}
  .only-m{display:inline-block}
@@ -323,7 +328,7 @@ const GROUPS = [{ id: 'home', l: 'ホーム' }, { id: 'in', l: '受付' }, { id:
 /* only: 'main'（橘用）だけで使う項目。書かなければ、両方で使う */
 const TABS = [
   { id: 'home', g: 'home', l: 'ホーム', f: tHome },
-  { id: 'req', g: 'in', l: '申請', f: tReq, only: 'main' }, { id: 'mem', g: 'in', l: 'メンバー', f: tMem, only: 'main' }, { id: 'usr', g: 'in', l: 'ユーザー', f: tUsr },
+  { id: 'req', g: 'in', l: '申請', f: tReq, only: 'main' }, { id: 'mem', g: 'in', l: 'メンバー', f: tMem, only: 'main' }, { id: 'usr', g: 'in', l: 'ユーザー', f: tUsr }, { id: 'aut', g: 'in', l: 'スタッフ自動', f: tAuto, only: 'main' },
   { id: 'cls', g: 'ct', l: 'クラス', f: tCls, only: 'main' }, { id: 'sch', g: 'ct', l: '予定', f: tSch, only: 'main' }, { id: 'sea', g: 'ct', l: '期間限定', f: tSea },
   { id: 'sec', g: 'ct', l: 'セクション', f: tSec }, { id: 'ann', g: 'ct', l: 'お知らせ', f: tAnn }, { id: 'trm', g: 'ct', l: '利用規約', f: tTrm },
   { id: 'mod', g: 'ct', l: 'モード', f: tMod }, { id: 'voc', g: 'ct', l: '単語帳', f: tVoc }, { id: 'lnk', g: 'ct', l: 'よく使うサイト', f: tLnk },
@@ -962,6 +967,67 @@ async function tFbk() {
   const list = (col, items) => items.length ? items.sort((a, b) => String(b.createdAt || b.at || '').localeCompare(String(a.createdAt || a.at || ''))).map(x => `<div class="row" data-col="${col}" data-id="${esc(x.__id)}"><div class="kv" style="min-width:0">${Object.entries(x).filter(([k]) => k !== '__id').map(([k, v]) => `<b>${esc(k)}</b> ${esc(/At$|^at$/.test(k) && v ? fmt(v) : (typeof v === 'object' ? JSON.stringify(v) : v))}`).join('<br>')}</div><div class="acts"><button class="btn bad sm" data-a="del">削除</button></div></div>`).join('') : '<p class="note">ありません。</p>';
   main().innerHTML = card('意見・要望（' + fb.items.length + '件）', list('feedback', fb.items)) + card('アンケート（' + sv.items.length + '件）', list('survey_responses', sv.items)) + '<p class="msg"></p>';
   main().onclick = async e => { const b = e.target.closest('[data-a=del]'); if (!b || curTab !== 'fbk') return; const r = b.closest('.row'); if (!confirm('これを削除しますか？')) return; try { await api('/site/delete-doc', { method: 'POST', body: { col: r.dataset.col, id: r.dataset.id } }); r.remove(); say(msgEl(), '削除しました。', true); } catch (er) { say(msgEl(), '削除できませんでした。'); } };
+}
+
+/* ---- スタッフ自動（毎日：担当の組み替え と お金の分配） ---- */
+async function tAuto() {
+  const fetchAll = async () => await api('/site/auto');
+  let { settings: S0, yesterday } = await fetchAll();
+  const BK = { T1900: 'ターゲット1900', T1200: 'ターゲット1200', KOBUN: '古文単語', SCR: 'スクランブル' };
+  const yen = n => '¥' + (Math.round(Number(n)) || 0).toLocaleString('ja-JP');
+  const alive = () => curTab === 'aut';
+  const when = v => v ? (fmt(v) || String(v)) : 'まだありません';
+  const statusH = () => `<div class="kv"><b>最後に分配した日</b>　${esc(S0.lastPayDate || 'まだありません')}<br><b>最後に担当を組み替えた日</b>　${esc(S0.lastRangeDate || 'まだありません')}<br><b>最後に動いた時刻</b>　${esc(when(S0.lastRunAt))}</div>`;
+  const histH = () => { const h = (Array.isArray(S0.history) ? S0.history : []).slice().reverse(); return h.length ? h.map(x => `<div class="row"><div class="main"><div class="t">${esc(x.date)}</div><div class="s">承認 ${esc(x.words)}語　分配 ${esc(yen(x.spent))}（総額 ${esc(yen(x.pool))}）　担当の変更 ${esc(x.moved)}件</div></div></div>`).join('') : '<p class="note">まだ記録がありません。</p>'; };
+  main().innerHTML =
+    card('自動運用の設定', `<p class="note">毎日、日本時間の朝4時ごろに、前の日の分を自動で計算します。ここで設定を保存するまで、自動では動きません。</p>
+      <div><label class="chk"><input type="checkbox" id="a-en" ${S0.enabled ? 'checked' : ''}>毎日、自動で動かす</label></div>
+      <div><label class="chk"><input type="checkbox" id="a-pay" ${S0.autoPay ? 'checked' : ''}>お金の分配を、自動で計算する</label></div>
+      <div><label class="chk"><input type="checkbox" id="a-rg" ${S0.autoRanges ? 'checked' : ''}>担当の組み替えを、自動で行う</label></div>
+      <label class="f">1日の総額（円）</label><input id="a-pool" type="number" min="0" max="10000000" inputmode="numeric" value="${esc(S0.dailyPool || '')}" placeholder="例：1000">
+      <p class="note">お金は、その日に「承認された語数」の割合で、この総額を分けます。承認された語がなかった日は、分配しません。担当は、その日に入力した語数（進度）に合わせて、まだ入力されていない語を、スタッフの間で組み替えます。入力が少なかった人にも、平均の3割分は残します。</p>
+      <div class="flex"><button class="btn" data-act="save">設定を保存</button></div><p class="msg" id="m1"></p><div id="stat">${statusH()}</div>`) +
+    card('試運転・手動実行', `<label class="f" style="margin-top:0">どの日の分を計算するか（日本時間）</label><input id="a-day" type="date" value="${esc(yesterday)}" max="${esc(yesterday)}">
+      <div class="flex" style="margin-top:10px;flex-wrap:wrap"><button class="btn sub" data-act="dry">試運転（結果を見るだけ）</button><button class="btn" data-act="run">この日の分を、いま実行する</button></div>
+      <p class="note">試運転は、何も書き換えません。「いま実行する」は、実際に分配と担当を書き換えます（同じ日は、2回目からは何もしません）。</p><p class="msg" id="m2"></p><div id="res"></div>`) +
+    card('これまでの記録', `<div id="hist">${histH()}</div>`);
+  const showPlan = (p, dry) => {
+    const pay = p.pay, rg = p.ranges;
+    let h = `<h2>${esc(p.day)} の分${dry ? '（試運転）' : p.applied ? '（実行しました）' : '（変更はありませんでした）'}</h2>`;
+    h += '<div class="box"><b>お金の分配</b>';
+    if (pay.rows.length) h += `<div class="scroll" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr>${['名前', '承認語数', '金額', '累計'].map(t => `<th style="text-align:left;padding:4px 6px;color:var(--sub)">${t}</th>`).join('')}</tr>${pay.rows.map(r => `<tr><td style="padding:4px 6px">${esc(r.name)}</td><td style="padding:4px 6px">${esc(r.words)}語</td><td style="padding:4px 6px;font-weight:800">${esc(yen(r.amount))}</td><td style="padding:4px 6px">${esc(yen(r.cumAmount))}</td></tr>`).join('')}</table></div><p class="note">合計 ${esc(yen(pay.spent))}（総額 ${esc(yen(pay.pool))}）</p>`;
+    if (pay.reason) h += `<p class="note">${esc(pay.reason)}</p>`;
+    if (pay.done) h += '<p class="note">この日の分配は、すでに済んでいます。</p>';
+    if (!p.settings.autoPay) h += '<p class="note">「お金の分配を、自動で計算する」が、オフです。</p>';
+    h += '</div><div class="box"><b>担当の組み替え</b>';
+    if (rg.changes.length) h += rg.changes.map(c => `<div class="row"><div class="main"><div class="t">${esc(c.name)}　<span class="badge">${esc(BK[c.book] || c.book)}</span></div><div class="s">${esc(c.from.a)}〜${esc(c.from.b)} → <b>${esc(c.to.a)}〜${esc(c.to.b)}</b>　未入力 ${esc(c.remaining)}語　その日の入力 ${esc(c.pace)}語</div></div></div>`).join('');
+    rg.skipped.forEach(t => { h += `<p class="note">${esc(t)}</p>`; });
+    if (rg.reason) h += `<p class="note">${esc(rg.reason)}</p>`;
+    if (rg.done) h += '<p class="note">この日の組み替えは、すでに済んでいます。</p>';
+    if (!p.settings.autoRanges) h += '<p class="note">「担当の組み替えを、自動で行う」が、オフです。</p>';
+    h += '</div>';
+    if (dry) h += '<p class="note">これは試運転です。何も書き換えていません。</p>';
+    q('#res').innerHTML = h;
+  };
+  main().oninput = null; main().onchange = null;
+  main().onclick = async e => {
+    const b = e.target.closest('[data-act]'); if (!b || !alive()) return;
+    const act = b.dataset.act;
+    if (act === 'save') {
+      const body = { enabled: q('#a-en').checked, autoPay: q('#a-pay').checked, autoRanges: q('#a-rg').checked, dailyPool: Math.floor(Number(q('#a-pool').value) || 0) };
+      if (body.enabled && (body.autoPay && !body.dailyPool)) { say(q('#m1'), '「お金の分配」を自動にするときは、1日の総額を入れてください。'); return; }
+      if (body.enabled && !confirm('毎日、自動で動かします。分配と担当の組み替えが、本当に書き換わります。よろしいですか？')) return;
+      try { await api('/site/auto/settings', { method: 'POST', body }); S0 = Object.assign({}, S0, body); say(q('#m1'), '保存しました。', true); } catch (er) { say(q('#m1'), '保存できませんでした。'); }
+    } else if (act === 'dry' || act === 'run') {
+      const day = q('#a-day').value; if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) { say(q('#m2'), '日付を選んでください。'); return; }
+      const dry = act === 'dry';
+      if (!dry && !confirm(day + ' の分を、いま実行します。分配と担当が、実際に書き換わります。よろしいですか？')) return;
+      b.disabled = true; say(q('#m2'), '計算しています…', true);
+      try { const p = await api('/site/auto/run', { method: 'POST', body: { dry, date: day } }); if (!alive()) return; say(q('#m2'), '', true); showPlan(p, dry); if (!dry) { const r = await fetchAll(); S0 = r.settings; q('#stat').innerHTML = statusH(); q('#hist').innerHTML = histH(); } }
+      catch (er) { say(q('#m2'), '実行できませんでした。時間をおいて、もう一度お試しください。'); }
+      b.disabled = false;
+    }
+  };
 }
 </script>
 </body>
