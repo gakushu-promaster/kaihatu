@@ -511,7 +511,7 @@ async function tChat() {
   let img = '';
   const load = async () => {
     const { messages } = await api('/site/chat');
-    const html = messages.map(m => `<div style="max-width:82%;align-self:${m.dev ? 'flex-end' : 'flex-start'}"><div style="white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 12px;border-radius:14px;border:1px solid var(--line,#ccc)">${m.img && m.text === '（画像）' ? '' : esc(m.text)}${/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(m.img || '') ? `<img src="${m.img}" alt="送られた画像" style="display:block;max-width:100%">` : ''}</div><small>${m.dev ? '' : esc(m.name) + '　'}${esc(new Date(m.createdAt).toLocaleString('ja-JP'))}</small></div>`).join('') || '<p class="note">まだメッセージはありません。</p>';
+    const html = messages.map(m => `<div style="max-width:82%;align-self:${m.dev ? 'flex-end' : 'flex-start'}"><div style="white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 12px;border-radius:14px;border:1px solid var(--line,#ccc)">${m.img && m.text === '（画像）' ? '' : esc(m.text)}${/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(m.img || '') ? `<img src="${m.img}" alt="送られた画像" style="display:block;max-width:100%">` : ''}</div><small>${m.dev && m.read ? '既読 ' + Number(m.read) + '　' : ''}${m.dev ? '' : esc(m.name) + '　'}${esc(new Date(m.createdAt).toLocaleString('ja-JP'))}</small></div>`).join('') || '<p class="note">まだメッセージはありません。</p>';
     if (list.dataset.h !== html) { list.dataset.h = html; list.innerHTML = html; list.scrollTop = list.scrollHeight; }
   };
   file.onchange = async () => {
