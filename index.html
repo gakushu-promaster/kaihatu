@@ -506,14 +506,21 @@ async function tHome() {
 
 
 async function tChat() {
-  main().innerHTML = `<div class="card"><h2>全員チャット</h2><div id="cl" style="max-height:55vh;overflow-y:auto"></div><textarea id="ct" rows="2" maxlength="500" placeholder="全員へのメッセージ" style="width:100%"></textarea><div class="flex"><button class="btn" id="cs">送信</button></div><p class="msg" id="cm"></p></div>`;
-  const list = document.getElementById('cl'), input = document.getElementById('ct'), btn = document.getElementById('cs'), msg = document.getElementById('cm');
+  main().innerHTML = `<div class="card"><h2>全員チャット</h2><div id="cl" style="height:55vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:10px;border:1px solid var(--line,#ccc);border-radius:8px"></div><div class="flex" style="align-items:flex-end;margin-top:8px"><label class="btn sub sm">画像<input type="file" id="cf" accept="image/*" hidden></label><textarea id="ct" rows="1" maxlength="500" placeholder="メッセージを入力" style="flex:1"></textarea><button class="btn sm" id="cs">送信</button></div><p class="msg" id="cm"></p></div>`;
+  const $id = x => document.getElementById(x), list = $id('cl'), input = $id('ct'), btn = $id('cs'), file = $id('cf'), msg = $id('cm');
+  let img = '';
   const load = async () => {
     const { messages } = await api('/site/chat');
-    const html = messages.map(m => `<p style="margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere"><small>${esc(m.name)}　${esc(new Date(m.createdAt).toLocaleString('ja-JP'))}</small><br>${esc(m.text)}</p>`).join('') || '<p class="note">まだメッセージはありません。</p>';
+    const html = messages.map(m => `<div style="max-width:82%;align-self:${m.dev ? 'flex-end' : 'flex-start'}"><div style="white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 12px;border-radius:14px;border:1px solid var(--line,#ccc)">${m.img && m.text === '（画像）' ? '' : esc(m.text)}${/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(m.img || '') ? `<img src="${m.img}" alt="送られた画像" style="display:block;max-width:100%">` : ''}</div><small>${m.dev ? '' : esc(m.name) + '　'}${esc(new Date(m.createdAt).toLocaleString('ja-JP'))}</small></div>`).join('') || '<p class="note">まだメッセージはありません。</p>';
     if (list.dataset.h !== html) { list.dataset.h = html; list.innerHTML = html; list.scrollTop = list.scrollHeight; }
   };
-  btn.onclick = async () => { const text = input.value.trim(); if (!text) return; btn.disabled = true; try { await api('/site/chat', { method: 'POST', body: { text } }); input.value = ''; say(msg, ''); await load(); } catch (e) { say(msg, '送信できませんでした。'); } btn.disabled = false; };
+  file.onchange = async () => {
+    if (!file.files[0]) return;
+    try { const bm = await createImageBitmap(file.files[0]), k = Math.min(1, 1100 / Math.max(bm.width, bm.height)), c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bm, 0, 0, c.width, c.height);
+      img = [.75, .55, .35].map(x => c.toDataURL('image/jpeg', x)).find(u => u.length <= 220000) || ''; say(msg, img ? '画像を選びました。「送信」で送ります。' : '画像が大きすぎます。', !!img); } catch (e) { say(msg, '画像を読み込めませんでした。'); }
+    file.value = '';
+  };
+  btn.onclick = async () => { const text = input.value.trim(); if (!text && !img) return; btn.disabled = true; try { await api('/site/chat', { method: 'POST', body: { text, img } }); input.value = img = ''; say(msg, ''); await load(); } catch (e) { say(msg, '送信できませんでした。'); } btn.disabled = false; };
   await load();
   const tick = async () => { if (!list.isConnected) return; try { await load(); } catch (e) {} setTimeout(tick, 10000); };
   setTimeout(tick, 10000);
