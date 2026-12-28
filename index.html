@@ -987,7 +987,9 @@ async function tLog() {
   const load = async more => {
     if (!more) { rows = []; next = 0; q('#lo').innerHTML = '<p class="note">読み込んでいます…</p>'; }
     try { const r = await api('/site/logs?day=' + (q('#ld').value || today) + (more ? '&before=' + next : '')); rows = rows.concat(r.rows); next = r.next; paint(); }
-    catch (e) { q('#lo').innerHTML = '<p class="note">読み込めませんでした。Workerの設定（DBの接続）を確認してください。</p>'; }
+    catch (e) {
+      const why = e.status === 404 ? 'Workerが古いままです。開発者用Worker.jsを貼り直して「Deploy」してください。' : e.code === 'db-not-bound' ? 'Workerに DB がつながっていません。' : e.code === 'forbidden' ? '管理者として確認できませんでした。' : e.status ? 'Workerの中でエラーが起きました。' : 'Workerに接続できませんでした。';
+      q('#lo').innerHTML = `<p class="note">読み込めませんでした。${why}<br>（番号：${esc(e.status || '—')}　内容：${esc(e.code || e.message || '—')}）</p>`; }
   };
   q('#ld').onchange = () => load(false); q('#lq').oninput = paint; q('#lm').onclick = () => load(true); load(false);
 }
