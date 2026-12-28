@@ -333,7 +333,7 @@ const TABS = [
   { id: 'sec', g: 'ct', l: 'セクション', f: tSec }, { id: 'ann', g: 'ct', l: 'お知らせ', f: tAnn }, { id: 'trm', g: 'ct', l: '利用規約', f: tTrm },
   { id: 'mod', g: 'ct', l: 'モード', f: tMod }, { id: 'voc', g: 'ct', l: '単語帳', f: tVoc }, { id: 'lnk', g: 'ct', l: 'よく使うサイト', f: tLnk },
   { id: 'dat', g: 'ct', l: 'データ直接編集', f: tDat },
-  { id: 'use', g: 'st', l: '利用状況', f: tUse }, { id: 'fbk', g: 'st', l: '意見・アンケート', f: tFbk }
+  { id: 'use', g: 'st', l: '利用状況', f: tUse }, { id: 'alog', g: 'st', l: 'アクセスログ', f: tLog, only: 'main' }, { id: 'fbk', g: 'st', l: '意見・アンケート', f: tFbk }
 ];
 const siteOk = t => !t.only || t.only === SITE;
 const tabsOf = g => TABS.filter(x => x.g === g && siteOk(x));
@@ -974,10 +974,42 @@ async function tDat() {
 
 /* ---- 利用状況 ---- */
 const jstToday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+async function tLog() {
+  const today = jstToday(), NAMES = { top: 'ホーム', mypage: 'マイページ', social: '交流', seasonal: '期間限定', summer_task: '夏の課題', calendar: 'カレンダー', grades: '成績', timer: 'タイマー' };
+  main().innerHTML = card('アクセスログ', `<div class="flex"><input id="ld" type="date" value="${today}" max="${today}" style="max-width:180px"><input id="lq" type="search" placeholder="名前・IPで絞り込み" style="max-width:220px"></div><p class="note">90日たつと自動で削除されます。地域はおおよその場所です。</p><div id="lo"></div><button class="btn sub" id="lm" hidden>さらに表示</button>`);
+  let rows = [], next = 0;
+  const paint = () => {
+    const w = q('#lq').value.trim().toLowerCase(), list = rows.filter(r => !w || (r.name + ' ' + r.ip).toLowerCase().includes(w));
+    const td = c => `<td style="padding:7px;border-bottom:1px solid var(--line,#ddd);white-space:nowrap">${esc(c)}</td>`;
+    q('#lo').innerHTML = list.length ? `<p><b>${list.length}件</b></p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:13px"><tr>${['時刻', '名前', '画面・機能', 'IPアドレス', '地域', '端末'].map(x => `<th style="text-align:left;padding:7px">${x}</th>`).join('')}</tr>${list.map(r => `<tr>${[new Date(r.ts).toLocaleTimeString('ja-JP', { timeZone: 'Asia/Tokyo' }), r.name, (r.type === 'session' ? '開始' : NAMES[r.key] || r.key), r.ip, [r.country, r.region, r.city].filter(Boolean).join(' '), [r.device, r.os, r.browser].filter(Boolean).join(' / ')].map(td).join('')}</tr>`).join('')}</table></div>` : '<p class="note">記録はありません。</p>';
+    q('#lm').hidden = !next;
+  };
+  const load = async more => {
+    if (!more) { rows = []; next = 0; q('#lo').innerHTML = '<p class="note">読み込んでいます…</p>'; }
+    try { const r = await api('/site/logs?day=' + (q('#ld').value || today) + (more ? '&before=' + next : '')); rows = rows.concat(r.rows); next = r.next; paint(); }
+    catch (e) { q('#lo').innerHTML = '<p class="note">読み込めませんでした。Workerの設定（DBの接続）を確認してください。</p>'; }
+  };
+  q('#ld').onchange = () => load(false); q('#lq').oninput = paint; q('#lm').onclick = () => load(true); load(false);
+}
 async function tUse() {
   const today = jstToday();
+  const NAMES = { top: 'ホーム', mypage: 'マイページ', social: '交流', seasonal: '期間限定', summer_task: '夏の課題', calendar: 'カレンダー', grades: '成績', timer: 'タイマー' };
+  const name = k => NAMES[k] || k;
+  const time = t => t ? new Date(t).toLocaleTimeString('ja-JP', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit' }) : '—';
+  const list = o => Object.entries(o || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${name(k)} ${Number(v)}回`).join('、') || '—';
+  const table = (head, rows) => `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:8px 0 18px"><tr>${head.map(x => `<th style="text-align:left;padding:8px;border-bottom:2px solid var(--line,#ddd)">${x}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td style="padding:8px;border-bottom:1px solid var(--line,#ddd)">${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
   main().innerHTML = card('利用状況（1日ごと）', `<div class="flex"><input id="ud" type="date" value="${today}" max="${today}" style="max-width:180px"><button class="btn sub" id="ug">表示</button></div><div id="uo" style="margin-top:12px"></div>`);
-  const go = async () => { const day = q('#ud').value || today; q('#uo').innerHTML = '<p class="note">読み込んでいます…</p>'; try { const { items } = await api('/site/usage?day=' + day); const keys = {}; items.forEach(x => Object.keys(x).forEach(k => { if (k !== '__id' && k !== 'd') keys[k] = 1; })); q('#uo').innerHTML = `<p class="t" style="font-size:20px;font-weight:800">${items.length}件</p><p class="note">${esc(day)} の、利用の記録の数です。</p>` + items.slice(0, 100).map(x => `<div class="row"><div class="kv">${Object.entries(x).filter(([k]) => k !== 'd').map(([k, v]) => `<b>${esc(k)}</b> ${esc(typeof v === 'object' ? JSON.stringify(v) : v)}`).join('　')}</div></div>`).join('') + (items.length > 100 ? '<p class="note">先頭の100件だけ表示しています。</p>' : ''); } catch (e) { q('#uo').innerHTML = '<p class="msg err">読み込めませんでした。</p>'; } };
+  const go = async () => {
+    const day = q('#ud').value || today; q('#uo').innerHTML = '<p class="note">読み込んでいます…</p>';
+    try {
+      const { items } = await api('/site/usage?day=' + day);
+      const sum = key => { const o = {}; items.forEach(x => Object.entries(x[key] || {}).forEach(([k, v]) => { o[k] = (o[k] || 0) + Number(v); })); return Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => [name(k), v + '回']); };
+      const sc = sum('screens'), fe = sum('features'), sorted = [...items].sort((a, b) => String(b.t).localeCompare(String(a.t)));
+      q('#uo').innerHTML = `<p class="t" style="font-size:20px;font-weight:800">${items.length}人（端末の記録）</p><p class="note">${esc(day)} の記録です。名前は記録していないため、誰かは分かりません。</p>`
+        + (sc.length ? '<b>よく開かれた画面</b>' + table(['画面', '回数'], sc) : '') + (fe.length ? '<b>使われた機能</b>' + table(['機能', '回数'], fe) : '')
+        + (items.length ? '<b>1人ずつ（新しい順）</b>' + table(['最後の利用', '開いた画面', '使った機能'], sorted.slice(0, 100).map(x => [time(x.t), list(x.screens), list(x.features)])) : '');
+    } catch (e) { q('#uo').innerHTML = '<p class="note">読み込めませんでした。</p>'; }
+  };
   q('#ug').onclick = go; q('#ud').onchange = go; go();
 }
 
