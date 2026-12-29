@@ -817,6 +817,24 @@ const SEC_KINDS = {
     lists: [{ key: 'problems', root: true, label: '問題', item: [['problemNumber', '問題番号', 'i'], ['reproducedWithAnswer', '問題と正解（正解を **正解** のように、** で囲みます）', 'a', 3], ['fullSentenceJapanese', '完成した英文の日本語訳', 'a', 2], ['explanation', '解説', 'a', 3], ['grammarPoint', '文法のポイント', 'a', 2]] }]
   }
 };
+const AI = {"CMS_SECTION_ANALYSIS_PROMPT":"あなたは高校英語の学習支援AIです。添付の英語学習プリント画像をもとに、生徒用の予習学習ノートを作成してください。本文の丸写しは不要です。各英文を教育的に要約・解説する形で出力してください。クラス名・氏名欄など学習内容と無関係な部分は無視してください。できるだけ濃く・具体的に解説してください。\n1. transcription/transcriptionAnalysis: 各英文について①日本語での内容要約 ②文法・構文の解説 ③文の構造（SVOC等の文型・どの語がどの働きをしているか） ④文中で使われている重要表現・イディオムとその意味（英文そのものの転記は最小限にとどめ、解説を中心にすること）。\n2. putIntoJapaneseAnswers: 丸数字付き英文の自然な日本語訳と訳出ポイント、および和訳の際に間違えやすいポイント（直訳と意訳の違いなど）（英文の転記は番号と冒頭数語程度にとどめること）。\n3. vocabulary: 重要語彙の語義、プリント本文とは全く異なる独自の学習用例文、同義語・反意語、派生語（名詞形・動詞形・形容詞形など）、発音やアクセントで注意すべき点、大学入試での頻出度の目安。\n4. questions: Questions欄の設問ごとに、必ず本文から答えの根拠となる1文（または語句）を抜き出し、それを加工して模範解答(英語)を作ること。加工とは、設問の主語に合わせて名詞を代名詞(he/she/it/they など)に置き換える、設問の時制に合わせて動詞を過去形・現在形などに変える、不要な部分を削って完全な英文にする、などである。answerにはその模範解答、answerJapaneseにはその日本語訳を入れる。explanationは「【本文の該当箇所】抜き出した英文 → 【加工】代名詞化・時制変更などの具体的な変更点とその理由」の形で書く。さらに理解度を確認できる類題を1問付ける。\n5. lessonTitle: Lesson/Unit番号など。","CMS_SECTION_ANALYSIS_SCHEMA":{"type":"OBJECT","properties":{"transcription":{"type":"STRING"},"transcriptionAnalysis":{"type":"ARRAY","items":{"type":"OBJECT","properties":{"english":{"type":"STRING"},"japanese":{"type":"STRING"},"grammarExplanation":{"type":"STRING"},"sentenceStructure":{"type":"STRING"},"keyExpressions":{"type":"STRING"}},"required":["english","japanese","grammarExplanation","sentenceStructure","keyExpressions"]}},"putIntoJapaneseAnswers":{"type":"ARRAY","items":{"type":"OBJECT","properties":{"num":{"type":"STRING"},"english":{"type":"STRING"},"japanese":{"type":"STRING"},"translationPoint":{"type":"STRING"},"commonMistake":{"type":"STRING"}},"required":["num","english","japanese","translationPoint","commonMistake"]}},"vocabulary":{"type":"ARRAY","items":{"type":"OBJECT","properties":{"word":{"type":"STRING"},"meaning":{"type":"STRING"},"usage":{"type":"STRING"},"synonymsAntonyms":{"type":"STRING"},"derivatives":{"type":"STRING"},"pronunciation":{"type":"STRING"},"examFrequency":{"type":"STRING"}},"required":["word","meaning","usage","synonymsAntonyms","derivatives","pronunciation","examFrequency"]}},"questions":{"type":"ARRAY","items":{"type":"OBJECT","properties":{"question":{"type":"STRING"},"questionJapanese":{"type":"STRING"},"answer":{"type":"STRING"},"answerJapanese":{"type":"STRING"},"explanation":{"type":"STRING"},"similarQuestion":{"type":"STRING"}},"required":["question","questionJapanese","answer","answerJapanese","explanation","similarQuestion"]}},"lessonTitle":{"type":"STRING"}},"required":["transcription","transcriptionAnalysis","putIntoJapaneseAnswers","vocabulary","questions","lessonTitle"]},"CMS_RONRI_PROMPT":"あなたは高校の「論理・表現」（英文法・英作文）の学習支援AIです。添付の画像には英文法の問題（空欄補充・整序・選択問題など）が写っています。写っている問題ごとに、次の順序で学習ノートを作成してください。1) reproducedWithAnswer：その問題の元のフォーマット（空欄の位置や(1)〜(4)などの選択肢の並び）をできるだけそのまま再現しながら、正解にあたる語句の部分だけを **正解** のようにMarkdownの**で囲んで示す（本文全体を勝手に書き換えない）。2) fullSentenceJapanese：空欄を埋めて完成した英文全体の、自然な日本語訳。3) explanation：なぜその答えになるのか、消去法や文構造をふまえて論理的かつ詳しく解説する。4) grammarPoint：この問題に関わる文法的なポイントを、他の問題にも応用できるように指導する形で説明する。クラス名・氏名欄など学習に無関係な部分は無視してください。問題が複数写っている場合はすべて出力してください。","CMS_RONRI_SCHEMA":{"type":"OBJECT","properties":{"problems":{"type":"ARRAY","items":{"type":"OBJECT","properties":{"problemNumber":{"type":"STRING"},"reproducedWithAnswer":{"type":"STRING"},"fullSentenceJapanese":{"type":"STRING"},"explanation":{"type":"STRING"},"grammarPoint":{"type":"STRING"}},"required":["problemNumber","reproducedWithAnswer","fullSentenceJapanese","explanation","grammarPoint"]}}},"required":["problems"]}};
+/* 写真を選ぶと、AIが読み取って入力欄に入れる */
+function photoBox(kind, apply) {
+  const box = document.createElement('div'); box.className = 'box';
+  box.innerHTML = '<b>写真から自動で入力</b><p class="note">教材のページの写真を選ぶと、AIが読み取って下の欄に入れます。読み間違いがないか確かめてから「保存する」を押してください。</p><input type="file" accept="image/*"><p class="msg"></p>';
+  const file = box.querySelector('input'), msg = box.querySelector('.msg');
+  file.onchange = async () => {
+    const f = file.files[0]; if (!f) return; file.disabled = true; say(msg, 'AIが読み取っています…（1分ほどかかることがあります）', true);
+    try {
+      const bm = await createImageBitmap(f), k = Math.min(1, 2200 / Math.max(bm.width, bm.height)), c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+      const P = kind === 'ronri' ? ['CMS_RONRI_PROMPT', 'CMS_RONRI_SCHEMA'] : ['CMS_SECTION_ANALYSIS_PROMPT', 'CMS_SECTION_ANALYSIS_SCHEMA'];
+      const { data } = await api('/site/ai', { method: 'POST', body: { prompt: AI[P[0]], schema: AI[P[1]], image: c.toDataURL('image/jpeg', .85).split(',')[1] } });
+      apply(data); say(msg, '読み取りました。内容を確かめてください。', true);
+    } catch (e) { say(msg, e.code === 'no-key' ? 'WorkerにAIの鍵（GEMINI_API_KEY）が設定されていません。' : '読み取れませんでした。' + (e.code || e.message || '')); }
+    file.disabled = false; file.value = '';
+  };
+  return box;
+}
 async function tSec() {
   let { items } = await api('/site/sections');
   const alive = () => curTab === 'sec';
@@ -851,6 +869,11 @@ async function tSec() {
     };
     main().innerHTML = card((isNew ? '新しい' : '') + K.name + 'のセクション' + (isNew ? '' : 'を編集'), '<div id="ed"></div>');
     render();
+    q('#ed').before(photoBox(kind, d => {
+      if (kind === 'ronri') { if (d.title) st.en.title = d.title; st.en.problems = [...(st.en.problems || []), ...(d.problems || [])]; }
+      else { Object.assign(st.en.data, d); if (!st.en.lessonLabel && d.lessonTitle) st.en.lessonLabel = d.lessonTitle; }
+      render();
+    }));
     const keepOpen = () => { const open = [...document.querySelectorAll('#ed details')].map(d => d.open); return () => document.querySelectorAll('#ed details').forEach((d, i) => { d.open = !!open[i]; }); };
     const rr = () => { const re = keepOpen(); render(); re(); };
     wireEditor(() => st, rr, {
@@ -961,15 +984,49 @@ async function tLnk() {
 }
 
 /* ---- データ（直接編集） ---- */
+const WORDS = { name: '名前', title: 'タイトル', label: '表示名', url: 'アドレス（URL）', text: '文章', body: '本文', date: '日付', start: '開始', end: '終了', order: '順番', items: '一覧', list: '一覧', id: '番号（ID）', icon: '絵文字・アイコン', color: '色', description: '説明', type: '種類', enabled: '使う', classes: 'クラス', subject: '教科', links: 'リンク', image: '画像', message: 'お知らせ文', uid: '利用者ID', createdAt: '日時', at: '日時', rating: '評価', comment: 'コメント', category: '分類' };
+const word = k => WORDS[k] || k;
+const blank = v => Array.isArray(v) ? [] : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, blank(x)])) : typeof v === 'number' ? 0 : typeof v === 'boolean' ? false : '';
+/* どんな形のデータも、入力欄と「追加」「削除」ボタンにする */
+function fieldOf(value, set, redraw) {
+  const el = document.createElement('div');
+  const btn = (t, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sub sm'; b.textContent = t; b.onclick = fn; return b; };
+  if (value && typeof value === 'object') {
+    const isList = Array.isArray(value);
+    Object.keys(value).forEach(k => {
+      const box = document.createElement('details'), sum = document.createElement('summary'), v = value[k], deep = v && typeof v === 'object';
+      const hint = deep ? String(v.name || v.title || v.label || '') : '';
+      sum.textContent = (isList ? (Number(k) + 1) + '件目 ' : word(k)) + (hint ? '：' + hint : ''); sum.style.cssText = 'font-weight:700;cursor:pointer;padding:6px 0';
+      const child = fieldOf(v, x => { value[k] = x; }, redraw);
+      if (deep) { box.append(sum, child); box.style.cssText = 'border:1px solid var(--line,#ddd);border-radius:10px;padding:6px 12px;margin:8px 0'; }
+      else { const l = document.createElement('label'); l.className = 'f'; l.textContent = sum.textContent; box.open = true; el.append(l, child); }
+      if (deep) el.append(box);
+      if (isList) (deep ? box : el).append(btn('この1件を削除', () => { if (confirm('この1件を削除しますか？')) { value.splice(Number(k), 1); redraw(); } }));
+    });
+    if (isList) el.append(btn('＋ 追加', () => { value.push(value.length ? blank(value[0]) : ''); redraw(); }));
+    return el;
+  }
+  const inp = document.createElement(typeof value === 'string' && (value.length > 50 || value.includes('\n')) ? 'textarea' : 'input');
+  if (typeof value === 'boolean') { inp.type = 'checkbox'; inp.checked = value; inp.onchange = () => set(inp.checked); }
+  else { if (typeof value === 'number') inp.type = 'number'; inp.value = value == null ? '' : value; inp.style.width = '100%'; if (inp.tagName === 'TEXTAREA') inp.rows = 4; inp.oninput = () => set(typeof value === 'number' ? Number(inp.value) : inp.value); }
+  return inp;
+}
 async function tDat() {
   const ids = ['emblem', 'building', 'links', 'classes', 'globalSchedules', 'seasonal', 'migration'];
-  main().innerHTML = card('データの直接編集', `<p class="note">上級者向けです。形をまちがえると、画面が崩れることがあります。保存の前に、JSON として正しいか確認します。</p><div class="grid2"><div><label class="f">場所</label><select id="dc"><option value="protected">protected（限定データ）</option><option value="publicConfig">publicConfig（公開設定）</option></select></div><div><label class="f">項目名</label><input id="di" type="text" placeholder="英数字・- _" autocomplete="off"></div></div><div id="dch" class="chips">${ids.map(i => `<button class="chip" data-id="${i}">${i}</button>`).join('')}<button class="chip" data-id="main" data-c="publicConfig">main（公開設定）</button></div><div class="flex"><button class="btn sub" id="load">読み込む</button></div><textarea id="dj" class="code" spellcheck="false" style="margin-top:10px" placeholder="ここにJSONが出ます"></textarea><div class="flex" style="margin-top:10px"><button class="btn" id="save">保存する</button><button class="btn sub" id="fmtb">整える</button></div><p class="msg"></p>`);
-  const cur = () => { const v = q('#di').value.trim(); return /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : ''; };
-  const load = async () => { const id = cur(); if (!id) { say(msgEl(), '項目名は、英数字と - _ で入力してください。'); return; } say(msgEl(), '読み込んでいます…', true); try { const r = await api('/site/' + q('#dc').value + '/' + id); if (!r.exists) { q('#dj').value = ''; say(msgEl(), 'まだ入っていません。新しく書いて保存できます。', true); return; } let t = r.json; try { if (t.length < 20000) t = JSON.stringify(JSON.parse(t), null, 2); } catch (e) {} q('#dj').value = t; say(msgEl(), '読み込みました。', true); } catch (e) { say(msgEl(), '読み込めませんでした。'); } };
-  q('#dch').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; q('#di').value = b.dataset.id; q('#dc').value = b.dataset.c || 'protected'; load(); };
-  q('#load').onclick = load;
-  q('#fmtb').onclick = () => { try { q('#dj').value = JSON.stringify(JSON.parse(q('#dj').value), null, 2); say(msgEl(), '整えました。', true); } catch (e) { say(msgEl(), 'JSON として正しくありません。'); } };
-  q('#save').onclick = async () => { const id = cur(); if (!id) { say(msgEl(), '項目名を入力してください。'); return; } let txt; try { txt = JSON.stringify(JSON.parse(q('#dj').value.trim())); } catch (e) { say(msgEl(), 'JSON として正しくありません。保存していません。'); return; } if (!confirm(q('#dc').value + '/' + id + ' を保存します。よろしいですか？')) return; q('#save').disabled = true; try { await api('/site/' + q('#dc').value + '/' + id, { method: 'PUT', body: { json: txt } }); say(msgEl(), '保存しました。', true); } catch (e) { say(msgEl(), '保存できませんでした。'); } q('#save').disabled = false; };
+  const NAMES = { emblem: '校章', building: '校舎の画像', links: 'よく使うサイト', classes: 'クラス', globalSchedules: '全体の予定', seasonal: '期間限定', migration: '移行の記録' };
+  main().innerHTML = card('データの直接編集', `<p class="note">直したい項目のボタンを押すと、入力欄が出ます。直したら「保存する」を押してください。</p><div class="flex" style="flex-wrap:wrap">${ids.map(i => `<button class="btn sub sm" data-id="${i}">${NAMES[i] || i}</button>`).join('')}<button class="btn sub sm" data-id="main" data-c="publicConfig">公開設定</button></div><div class="flex" style="margin-top:10px"><select id="dc"><option value="protected">限定データ</option><option value="publicConfig">公開設定</option></select><input id="di" type="text" placeholder="ほかの項目名（英数字）" style="max-width:220px"><button class="btn sub sm" id="load">開く</button></div><div id="df" style="margin-top:14px"></div><button class="btn" id="ds" hidden>保存する</button><p class="msg"></p>`);
+  let data = null, id = '', col = 'protected';
+  const redraw = () => { const open = [...document.querySelectorAll('#df details')].map(d => d.open); q('#df').replaceChildren(fieldOf(data, x => { data = x; }, redraw)); document.querySelectorAll('#df details').forEach((d, i) => { d.open = !!open[i]; }); };
+  const open = async (name, c) => {
+    if (!/^[A-Za-z0-9_-]{1,40}$/.test(name)) return say(msgEl(), '項目名は、英数字と - _ で入力してください。');
+    id = name; col = c; data = null; q('#ds').hidden = true; q('#df').textContent = '読み込んでいます…'; say(msgEl(), '');
+    try { const r = await api('/site/' + col + '/' + id); if (!r.exists) { q('#df').textContent = 'この項目は、まだありません。'; return; }
+      data = typeof r.json === 'string' ? JSON.parse(r.json) : r.json; redraw(); q('#ds').hidden = false; }
+    catch (e) { q('#df').textContent = '読み込めませんでした。'; }
+  };
+  main().querySelectorAll('[data-id]').forEach(b => { b.onclick = () => open(b.dataset.id, b.dataset.c || 'protected'); });
+  q('#load').onclick = () => open(q('#di').value.trim(), q('#dc').value);
+  q('#ds').onclick = async () => { if (!confirm('この内容で保存しますか？')) return; try { await api('/site/' + col + '/' + id, { method: 'PUT', body: { json: JSON.stringify(data) } }); say(msgEl(), '保存しました。', true); } catch (e) { say(msgEl(), '保存できませんでした。'); } };
 }
 
 /* ---- 利用状況 ---- */
@@ -1016,9 +1073,11 @@ async function tUse() {
 }
 
 /* ---- 意見・アンケート ---- */
+/* 入れ子の内容も、記号を使わず文章にする */
+const plain = v => Array.isArray(v) ? v.map(plain).join('、') : v && typeof v === 'object' ? Object.entries(v).map(([k, x]) => word(k) + '：' + plain(x)).join(' ／ ') : v === true ? 'はい' : v === false ? 'いいえ' : String(v == null ? '' : v);
 async function tFbk() {
   const [fb, sv] = await Promise.all([api('/site/list/feedback'), api('/site/list/survey_responses')]);
-  const list = (col, items) => items.length ? items.sort((a, b) => String(b.createdAt || b.at || '').localeCompare(String(a.createdAt || a.at || ''))).map(x => `<div class="row" data-col="${col}" data-id="${esc(x.__id)}"><div class="kv" style="min-width:0">${Object.entries(x).filter(([k]) => k !== '__id').map(([k, v]) => `<b>${esc(k)}</b> ${esc(/At$|^at$/.test(k) && v ? fmt(v) : (typeof v === 'object' ? JSON.stringify(v) : v))}`).join('<br>')}</div><div class="acts"><button class="btn bad sm" data-a="del">削除</button></div></div>`).join('') : '<p class="note">ありません。</p>';
+  const list = (col, items) => items.length ? items.sort((a, b) => String(b.createdAt || b.at || '').localeCompare(String(a.createdAt || a.at || ''))).map(x => `<div class="row" data-col="${col}" data-id="${esc(x.__id)}"><div class="kv" style="min-width:0">${Object.entries(x).filter(([k]) => k !== '__id').map(([k, v]) => `<b>${esc(word(k))}</b> ${esc(/At$|^at$/.test(k) && v ? fmt(v) : plain(v))}`).join('<br>')}</div><div class="acts"><button class="btn bad sm" data-a="del">削除</button></div></div>`).join('') : '<p class="note">ありません。</p>';
   main().innerHTML = card('意見・要望（' + fb.items.length + '件）', list('feedback', fb.items)) + card('アンケート（' + sv.items.length + '件）', list('survey_responses', sv.items)) + '<p class="msg"></p>';
   main().onclick = async e => { const b = e.target.closest('[data-a=del]'); if (!b || curTab !== 'fbk') return; const r = b.closest('.row'); if (!confirm('これを削除しますか？')) return; try { await api('/site/delete-doc', { method: 'POST', body: { col: r.dataset.col, id: r.dataset.id } }); r.remove(); say(msgEl(), '削除しました。', true); } catch (er) { say(msgEl(), '削除できませんでした。'); } };
 }
