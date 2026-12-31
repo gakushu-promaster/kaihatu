@@ -228,7 +228,7 @@ details.box>summary{list-style:revert}
 <div id="v-login" class="center hide">
   <svg class="lg"><use href="#lg" width="100%" height="100%"/></svg>
   <div class="cb">
-    <h1>学習ProMaster 開発・管理</h1><p class="note">バージョン 1.1.0</p>
+    <h1>学習ProMaster 開発・管理</h1><p class="note">バージョン 1.2.0</p>
     <p class="note" style="margin:0">管理者の Google アカウントでログインしてください。</p>
     <button id="login" class="btn">Google でログイン</button>
     <p id="login-msg" class="msg err" style="margin:0"></p>
@@ -333,7 +333,7 @@ const TABS = [
   { id: 'sec', g: 'ct', l: 'セクション', f: tSec }, { id: 'ann', g: 'set', l: 'お知らせ', f: tAnn }, { id: 'trm', g: 'set', l: '利用規約', f: tTrm },
   { id: 'mod', g: 'set', l: 'モード', f: tMod }, { id: 'voc', g: 'ct', l: '単語帳', f: tVoc }, { id: 'lnk', g: 'set', l: 'よく使うサイト', f: tLnk },
   { id: 'dat', g: 'set', l: 'データ直接編集', f: tDat },
-  { id: 'use', g: 'st', l: '利用状況', f: tUse }, { id: 'alog', g: 'st', l: 'アクセスログ', f: tLog, only: 'main' }, { id: 'fbk', g: 'st', l: '意見・アンケート', f: tFbk }
+  { id: 'rec', g: 'us', l: '記録の編集', f: tRec, only: 'main' }, { id: 'use', g: 'st', l: '利用状況', f: tUse }, { id: 'alog', g: 'st', l: 'アクセスログ', f: tLog, only: 'main' }, { id: 'fbk', g: 'st', l: '意見・アンケート', f: tFbk }
 ];
 const siteOk = t => !t.only || t.only === SITE;
 const tabsOf = g => TABS.filter(x => x.g === g && siteOk(x));
@@ -1067,6 +1067,26 @@ async function tLog() {
       q('#lo').innerHTML = `<p class="note">読み込めませんでした。${why}<br>（番号：${esc(e.status || '—')}　内容：${esc(e.code || e.message || '—')}）</p>`; }
   };
   q('#ld').onchange = () => load(false); q('#lq').oninput = paint; q('#lm').onclick = () => load(true); load(false);
+}
+async function tRec() {
+  main().innerHTML = card('記録の編集（勉強の記録）', '<p class="note">学籍番号を選ぶと、その人の勉強の記録を直せます。直したら「保存する」を押してください。</p><select id="rs" style="max-width:320px"><option value="">読み込んでいます…</option></select><div id="rl" style="margin-top:12px"></div><div class="flex"><button class="btn sub" id="ra" hidden>＋ 記録を追加</button><button class="btn" id="rv" hidden>保存する</button></div><p class="msg"></p>');
+  let uid = '', logs = [], version = '';
+  const draw = () => {
+    logs.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    q('#rl').innerHTML = logs.length ? logs.map((x, i) => `<div class="flex" data-i="${i}" style="gap:8px;flex-wrap:wrap;align-items:center;padding:8px 0;border-bottom:1px solid var(--line,#ddd)"><input type="date" data-k="date" value="${esc(x.date)}" style="max-width:170px"><input type="text" data-k="subject" value="${esc(x.subject || '')}" placeholder="教科" style="max-width:160px"><input type="number" data-k="min" min="1" max="1440" value="${Math.max(1, Math.round(x.durationMs / 60000))}" style="max-width:100px"><span>分</span><button class="btn bad sm" data-del>削除</button></div>`).join('') : '<p class="note">記録はありません。</p>';
+  };
+  const pick = async () => {
+    uid = q('#rs').value; q('#ra').hidden = q('#rv').hidden = true; say(msgEl(), ''); if (!uid) { q('#rl').innerHTML = ''; return; }
+    q('#rl').textContent = '読み込んでいます…';
+    try { const r = await api('/site/records?uid=' + encodeURIComponent(uid)); logs = r.logs; version = r.version; draw(); q('#ra').hidden = q('#rv').hidden = false; } catch (e) { q('#rl').textContent = '読み込めませんでした。' + (e.code || ''); }
+  };
+  q('#rs').onchange = pick;
+  q('#rl').oninput = ev => { const k = ev.target.dataset.k; if (!k) return; const x = logs[+ev.target.closest('[data-i]').dataset.i]; if (k === 'min') x.durationMs = Math.round(Number(ev.target.value) * 60000); else x[k] = ev.target.value; };
+  q('#rl').onclick = ev => { const b = ev.target.closest('[data-del]'); if (b && confirm('この記録を削除しますか？')) { logs.splice(+b.closest('[data-i]').dataset.i, 1); draw(); } };
+  q('#ra').onclick = () => { logs.unshift({ id: Date.now() + '-dev', subject: 'その他', durationMs: 1800000, date: jstToday(), endedAt: Date.now() }); draw(); };
+  q('#rv').onclick = async () => { if (!confirm('この内容で保存しますか？')) return; try { await api('/site/records', { method: 'PUT', body: { uid, logs, version } }); await pick(); say(msgEl(), '保存しました。', true); } catch (e) { say(msgEl(), e.code === 'changed' ? '本人の記録が更新されました。選び直してください。' : '保存できませんでした。日付と分数を確かめてください。'); } };
+  try { const { students } = await api('/site/records'); q('#rs').innerHTML = '<option value="">学籍番号を選んでください</option>' + students.map(x => `<option value="${esc(x.uid)}">${esc(x.no)}　${esc(x.name)}</option>`).join(''); }
+  catch (e) { q('#rs').innerHTML = '<option value="">読み込めませんでした</option>'; }
 }
 async function tUse() {
   const today = jstToday();
